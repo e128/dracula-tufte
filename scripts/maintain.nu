@@ -99,7 +99,7 @@ def dash-files [] {
 }
 
 def main [] {
-  print "usage: nu scripts/maintain.nu <check|selftest|contract-markup|release-table|markdown-links|cdn-pins|hover-guard|bump <version>|release <version>|mermaid <version>|highlight <version>>"
+  print "usage: nu scripts/maintain.nu <check|selftest|contract-markup|release-table|markdown-links|cdn-pins|hover-guard|comments-guard|instruction-files|commit-emails [base]|bump <version>|release <version>|mermaid <version>|highlight <version>>"
 }
 
 # CONTRACT.md section 3 promises the last ten releases, including the ones whose answer
@@ -407,6 +407,83 @@ def "main cdn-pins" [] {
   if not (cdn-pins-ok) { exit 1 }
 }
 
+# A comment in an inlined payload is copied into every page every consumer renders.
+# Two CSS comments are load-bearing and machine-read: the version on line 2, and the
+# `/* was #rrggbb */` note that palette-check.py checks. Everything else fails.
+const CSS_COMMENT_ALLOWED = '^.*/\* was #[0-9a-fA-F]{6} \*/.*$'
+
+def comments-guard-ok [] {
+  mut ok = true
+  let css = (read-root tufte-dracula.css | lines | enumerate)
+  let bad_css = ($css | where {|r|
+    ($r.item | str contains '/*') and ($r.index != 1) and not ($r.item =~ $CSS_COMMENT_ALLOWED)
+  })
+  for r in $bad_css {
+    print $"COMMENT: tufte-dracula.css line ($r.index + 1) carries a comment. Only line 2 and a `/* was #rrggbb */` note are read by a machine."
+    $ok = false
+  }
+  for f in [mermaid.js filter.js highlight.js] {
+    let hits = (read-root $f | lines | enumerate | where {|r|
+      ($r.item | str contains '/*') or ($r.item =~ '^\s*//')
+    })
+    for r in $hits {
+      print $"COMMENT: ($f) line ($r.index + 1) carries a comment, and it is inlined verbatim."
+      $ok = false
+    }
+  }
+  if $ok { print "No comments in inlined payload files." }
+  $ok
+}
+
+def "main comments-guard" [] {
+  if not (comments-guard-ok) { exit 1 }
+}
+
+# AGENTS.md is the only instruction file. Claude Code skips AGENTS.md altogether when a
+# CLAUDE.md sits beside it, and a cursor rules file is a second contract nobody updates.
+def instruction-files-ok [] {
+  let tracked = (^git -C $ROOT ls-files --cached --others --exclude-standard | lines)
+  let agents = ($tracked | where {|f| ($f | path basename) == "AGENTS.md" })
+  let others = ($tracked | where {|f| (($f | path basename) == "CLAUDE.md") or (($f | path basename) == ".cursorrules") or ($f =~ '(^|/)\.cursor/rules/') })
+  mut ok = true
+  if ($agents | length) != 1 {
+    print $"INSTRUCTION: expected exactly one AGENTS.md, found ($agents | length): ($agents | str join ', ')"
+    $ok = false
+  }
+  for f in $others {
+    print $"INSTRUCTION: ($f) is a second instruction file. AGENTS.md is the contract."
+    $ok = false
+  }
+  if $ok { print "One instruction file only (AGENTS.md)." }
+  $ok
+}
+
+def "main instruction-files" [] {
+  if not (instruction-files-ok) { exit 1 }
+}
+
+# The no-email rule covers commit messages as well as files. It scans the commits a
+# branch adds to main, so it never re-opens history that already shipped.
+def commit-emails-ok [base: string] {
+  let range = if ($base | is-empty) { "origin/main..HEAD" } else { $"($base)..HEAD" }
+  let log = (^git -C $ROOT log --format='%h%x09%B' $range | complete)
+  if $log.exit_code != 0 {
+    print $"EMAIL: cannot read ($range), so commit messages were not scanned."
+    return false
+  }
+  let hits = ($log.stdout | lines | where {|l| $l =~ '[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}' })
+  if ($hits | is-not-empty) {
+    $hits | each {|l| print $"EMAIL: a commit message carries an email address: ($l)" }
+    return false
+  }
+  print $"No email address in ($range | split row '..' | first)..HEAD commit messages."
+  true
+}
+
+def "main commit-emails" [base?: string] {
+  if not (commit-emails-ok ($base | default "")) { exit 1 }
+}
+
 # Mirrors .github/workflows/contract-check.yml locally, step for step: the payload
 # files exist, the wrapper is one line at each end, mermaid.js agrees with
 # mermaid-palette.json key by key, the hex projections still match the oklch
@@ -619,6 +696,9 @@ def "main check" [] {
 
   if not (hover-guard-ok) { $ok = false }
   if not (cdn-pins-ok) { $ok = false }
+  if not (comments-guard-ok) { $ok = false }
+  if not (instruction-files-ok) { $ok = false }
+  if not (commit-emails-ok "") { $ok = false }
 
   if $ok {
     print "Contract OK."
