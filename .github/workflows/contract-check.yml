@@ -202,6 +202,29 @@ jobs:
         # in v1.56.0 with every other check green.
         run: nu scripts/maintain.nu hover-guard
 
+      - name: No comments in inlined payload files
+        # A comment here is copied into every page every consumer renders. The two CSS
+        # exceptions are machine-read: line 2's version stamp and the `/* was #rrggbb */`
+        # note that palette-check.py verifies. The design-audit skill named this rule as
+        # ungated, and a five-line comment shipped inside @media print without a failure.
+        run: nu scripts/maintain.nu comments-guard
+
+      - name: AGENTS.md is the only instruction file
+        # Claude Code loads a CLAUDE.md and then skips AGENTS.md altogether, so a second
+        # instruction file does not accompany the contract, it replaces it.
+        run: nu scripts/maintain.nu instruction-files
+
+      - name: Commit messages carry no email address
+        # The rule is absolute, and it covers commit text as well as files. Scan only the
+        # commits this branch adds: history that already shipped is not rewritten.
+        run: |
+          base="${{ github.event.pull_request.base.sha }}"
+          if [ -n "$base" ]; then
+            nu scripts/maintain.nu commit-emails "$base"
+          else
+            nu scripts/maintain.nu commit-emails
+          fi
+
       - name: Generated files must be regenerated (fails if stale vs CSS/JS)
         run: |
           # tokens.css is included here on purpose: it is a verbatim slice of the

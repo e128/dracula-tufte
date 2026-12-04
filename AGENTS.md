@@ -40,107 +40,55 @@ prohibition. Do not add it to the stylesheet, and do not append it as a story ab
 
 ## Writing rules
 
-**No em-dash and no en-dash anywhere in this repo.** Not in prose, not in a heading, not in a
-table cell, not in a code comment, not in a runtime `print` string, not in fixture copy, and not
-in a commit message or a PR body. The two characters are U+2014 EM DASH and U+2013 EN DASH, and
-the count is zero. This paragraph names them by codepoint rather than printing them, because the
-gate below scans every tracked file and would otherwise fail on the rule that states it.
+**No em-dash and no en-dash anywhere in this repo.** Not in prose, headings, table cells, code
+comments, runtime strings, fixture copy, commit messages or PR bodies. The characters are U+2014
+and U+2013, and the count is zero. Use a period, comma, colon, parentheses or a plain hyphen.
+`nu scripts/maintain.nu check` and the `contract` workflow both fail on one, and `bump` refuses to
+stamp a version while one is present.
 
-Use whatever the sentence actually needs instead:
+**No email address anywhere in a commit message.** Name-only `Co-Authored-By: Claude`, or omit the
+trailer. `nu scripts/maintain.nu commit-emails` gates the branch range.
 
-- A period, when the two halves are two sentences. This is right most of the time.
-- A comma or a conjunction, when the second half qualifies the first.
-- A colon, when the second half names or expands the first.
-- Parentheses, when a pair of dashes was fencing an aside.
-- A plain hyphen `-`, for compound words, numeric ranges (`200-900`, `h1`-`h6`), and aligned
-  key-to-description lines where a colon would break the column.
-
-`nu scripts/maintain.nu check` and the `contract` workflow both fail on any occurrence, and
-`nu scripts/maintain.nu bump` refuses to stamp a version while one is present, so this is gated
-rather than trusted. The commit-subject convention is `feat: vX.Y.Z - <summary>` with a hyphen.
-Commits in history keep the old em-dash form. No rewrite changes them.
-
-**No email address anywhere in a commit message.** Not the maintainer's, not a co-author
-trailer's. Name-only `Co-Authored-By: Claude`, or omit the trailer.
-
-The rule exists because 186 em-dashes across 22 files read as one voice tic rather than as
-punctuation, and because a gate is the only thing that keeps a prose rule alive in a repo where
-most edits are made by an agent.
+The commit-subject convention is `feat: vX.Y.Z - <summary>`. History keeps the old em-dash form.
 
 ## NEVER write comments in files that get inlined into HTML
 
-Every generated HTML file inlines `tufte-dracula.css`, `mermaid.js`, `filter.js` and
-`highlight.js`. A comment here is not written once. Every page a consumer renders carries a copy
-of it, forever.
+Every generated page inlines `tufte-dracula.css`, `mermaid.js`, `filter.js` and `highlight.js`, so a
+comment ships to every consumer page forever. Do not add one to those files, or to any future file
+a consumer inlines. `mermaid-palette.json` already has its `_comment` keys; add no more.
+`nu scripts/maintain.nu comments-guard` gates this.
 
-**Rules:**
+**Two exceptions are machine-read. Do not remove them:**
 
-- **Do not add comments to `tufte-dracula.css`, `mermaid.js`, `filter.js` or `highlight.js`.**
-  No block comments, no end-of-line comments, and no single line that explains a magic number.
-- The same rule covers any future file that a consumer inlines instead of links. If a consumer
-  copies the file into output, the file carries no comments.
-- `mermaid-palette.json` already has `_comment` keys. Do not add more.
-- **Two exceptions exist. A machine reads both. Do not remove them:**
-  - **Line 2 of `tufte-dracula.css`** must be a comment that holds the template version, in the
-    form `/* Dracula-Tufte (muted) vMAJOR.MINOR.PATCH */`. `scripts/build-sample.nu` parses it out of
-    `lines | get 1` to stamp `tokens.css`, and `scripts/maintain.nu bump` rewrites it. If you remove it,
-    regeneration dies with `index too large (empty content)`. That failure is *silent* when you
-    pipe the output, and it leaves stale fixtures that look correct.
-  - **The `/* was #rrggbb */` notes on six `:root` tokens.** Check 3 of
-    `.github/palette-check.py` parses them, and the check fails when a stated hex disagrees with
-    its `oklch()`. If you delete a note, you disable that gate in silence. Match the exact
-    format when you add a token. Four tokens (`--orange`, `--purple`, `--pink`, `--green`) lost
-    this note when their chroma widened past sRGB into Display P3: a P3 chroma has no exact sRGB
-    hex to state. See NOTES.md, Color and the contrast budget.
-- The Nushell scripts (`scripts/build-sample.nu`, `scripts/maintain.nu`), `README.md`, `backlog.md`
-  and `AGENTS.md` are **not** inlined. Comment those files as normal.
+- **Line 2 of `tufte-dracula.css`** holds `/* Dracula-Tufte (muted) vMAJOR.MINOR.PATCH */`.
+  `build-sample.nu` parses it and `bump` rewrites it. Remove it and regeneration dies silently.
+- **The `/* was #rrggbb */` notes on six `:root` tokens.** Check 3 of `palette-check.py` parses
+  them. Delete one and that gate stops checking the token. See NOTES.md, Color and the contrast
+  budget, for why four tokens carry no note.
 
-**Put the reasoning in one of these places instead**, in order of preference:
-
-1. **[NOTES.md](NOTES.md)**, the durable home for the reason a declaration looks the way it
-   does. It holds measurements, rejected alternatives, and settled decisions. A future agent
-   reads this file instead of the comments.
-2. **The commit message**, for the story of a single change.
-3. **`backlog.md`**, for open decisions and deferred work.
-4. **`README.md`**, for anything a consumer needs to know.
-
-Never delete a load-bearing explanation. Move it to NOTES.md.
+The Nushell scripts, `README.md`, `backlog.md` and `AGENTS.md` are not inlined; comment those
+normally. Put reasoning in NOTES.md, then the commit message, then `backlog.md`, then `README.md`.
+Never delete a load-bearing explanation; move it to NOTES.md.
 
 ## Regeneration and the contract
 
-- `scripts/build-sample.nu` generates `tokens.css` and every fixture in `samples/`: four dark
-  fixtures, four forced-light previews and one forced dark/light preview pair per season. Never
-  edit them by hand.
-  Change `tufte-dracula.css`, `mermaid.js`, `filter.js`, `highlight.js` or
-  `scripts/build-sample.nu`, then regenerate.
-- Run `nu scripts/maintain.nu check` after every change. It mirrors CI: file presence, the palette
-  hex-against-oklch gate, exactly one `<style>` and three payload `<script>` blocks per fixture (four on a dark fixture, which adds the seasonal head snippet), and a
-  staleness check that proves regeneration changes nothing. It must print `Contract OK`.
-- The first line of `tufte-dracula.css` must be exactly `  <style>`. The last line must be
-  exactly `  </style>`. Consumers slice the body out with `sed '1d;$d'`. This is a contract.
-- `tufte-dracula.css` carries its own `<style>` wrapper, and `mermaid.js`, `filter.js` and
-  `highlight.js` each carry their own `<script type="module">` wrapper. Do not add a second
-  wrapper.
-- **Never cite a line number into a generated file.** Any document that points at
-  `samples/`, `tokens.css` or any other generated artifact points at a **string to search for**,
-  never at a line. A fixture is rewritten on every payload edit, so a line number rots on a change
-  that has nothing to do with what it names. `CONTRACT.md` § 2 carried 22 such references and every
-  one of them was wrong, undetected, for twelve releases. The form is
-  ``(in `samples/dark.html`, search `class="tag-dot"`)`` and `nu scripts/maintain.nu check` parses
-  and resolves every one of them.
-- **Every season ships theme variants in every template-bearing target, in the same change that
-  adds the season.** That is Rider, VS Code, Ghostty, CotEditor, opencode and tmux (rows in
-  `THEMES`), Passenger (one row per theme, its file carrying dark and light), iTerm2
-  (`render-itermcolors` pair rows) and Zed (theme objects in its one template). The variant
-  renders from the season's dark block, is named for the season, and is selected by hand:
-  **do not make any theme follow the calendar.** Passenger also renders the season's light block
-  into the same file. Regenerate `themes/` and commit the outputs with the change.
-  `scripts/create-themes.nu --check` gates every one of them.
-
-- **A gate that cannot reach its subject does not get written.** Say so in `NOTES.md` and leave the
-  obligation in prose. A check that skips the only instance it could test reports green about a
-  question it never asked, which is worse than the honest gap. This is why the `quadrantChart`
-  label length is prose and the `.step-node` accent is gated.
+- `scripts/build-sample.nu` generates `tokens.css` and every fixture in `samples/`: four dark, four
+  forced-light, and one dark/light pair per season. Never edit them by hand. Change the payload or
+  the generator, then regenerate.
+- Run `nu scripts/maintain.nu check` after every change. It mirrors CI and must print `Contract OK`.
+- `tufte-dracula.css` line 1 is exactly `  <style>` and its last line exactly `  </style>`.
+  Consumers slice the body with `sed '1d;$d'`. Each payload file carries its own wrapper; do not add
+  a second.
+- **Never cite a line number into a generated file.** Point at a string to search for, in the form
+  ``(in `samples/dark.html`, search `class="tag-dot"`)``. `check` parses and resolves every pointer.
+- **Every season ships theme variants in every template-bearing target, in the same change.**
+  That is Rider, VS Code, Ghostty, CotEditor, opencode, tmux, Passenger, iTerm2 and Zed. The variant
+  renders from the season's dark block, is named for the season, and is selected by hand: do not
+  make a theme follow the calendar. Passenger also renders the season's light block. Regenerate
+  `themes/` and commit it; `scripts/create-themes.nu --check` gates every target.
+- **A gate that cannot reach its subject does not get written.** Say so in NOTES.md and leave the
+  obligation in prose. This is why the `quadrantChart` label length is prose and the `.step-node`
+  accent is gated.
 
 ## A tag claims that the contract held. Verify the claim, never assume it
 
