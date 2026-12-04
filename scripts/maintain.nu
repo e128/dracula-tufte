@@ -424,7 +424,7 @@ def comments-guard-ok [] {
   }
   for f in [mermaid.js filter.js highlight.js] {
     let hits = (read-root $f | lines | enumerate | where {|r|
-      ($r.item | str contains '/*') or ($r.item =~ '^\s*//')
+      ($r.item | str contains '/*') or ($r.item =~ '(^|[^:])//')
     })
     for r in $hits {
       print $"COMMENT: ($f) line ($r.index + 1) carries a comment, and it is inlined verbatim."
@@ -489,7 +489,8 @@ def "main commit-emails" [base?: string] {
 # mermaid-palette.json key by key, the hex projections still match the oklch
 # source, every palette holds its contrast floor, exactly one <style> and three
 # <script> per fixture, each appearance mode paints its own surface, generated
-# files match the current CSS/JS.
+# files match the current CSS/JS, no inlined payload carries a comment, AGENTS.md is
+# the only instruction file, and no commit message adds an email address.
 #
 # "Step for step" is the whole point of the verb: a local pass that CI would fail
 # is worse than no local check, because it is trusted. Add a step here whenever
