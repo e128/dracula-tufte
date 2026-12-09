@@ -6,7 +6,7 @@
   <title>Tufte-Dracula component sample: forced light preview</title>
   <meta name="generated-by" content="scripts/build-sample.nu"/>
   <style>
-    /* Dracula-Tufte (muted) v1.77.0 */
+    /* Dracula-Tufte (muted) v1.77.1 */
     @layer tufte-dracula {
     @font-face {
       font-family: 'Source Serif 4'; font-style: normal; font-weight: 200 900;
@@ -152,6 +152,7 @@
       padding: 0; background: var(--code-bg); color: var(--label); border: 1px solid var(--rule);
       border-radius: var(--radius-sm); cursor: pointer; }
     .copy-code:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+    .copy-code:active { scale: 0.96; }
     :is(blockquote, th, summary, h2, h6) :is(code, pre, kbd, samp) { font-style: normal; }
     :is(pre, code) :is(.hljs-keyword, .hljs-built_in, .hljs-literal, .hljs-selector-tag, .hljs-operator,
       .kw, .cf, .op, .bu, .k, .kc, .kd, .kn, .kp, .kr, .o, .ow,
@@ -419,6 +420,7 @@
     table.heatmap td { padding: 0; text-align: center; vertical-align: middle; }
     table.heatmap td.score { padding-inline: var(--space-3); text-align: end; white-space: nowrap;
       background: linear-gradient(var(--purple) 0 0) no-repeat left bottom / var(--bar, 0) 0.2em; }
+    [dir="rtl"] table.heatmap td.score { background-position: right bottom; }
     .hm { display: block; inline-size: 1.6rem; block-size: 1.6rem; margin: auto; border-radius: var(--radius-sm);
       background: linear-gradient(var(--purple) 0 0) no-repeat bottom / 100% var(--h, 0), var(--code-bg); }
     .hm.full { --h: 100%; }

@@ -72,6 +72,11 @@ CHARTS = ROOT / "samples/dark-charts.html"
 # assertion, not an incidental setting.
 WINDOW = "1400,1200"
 
+# A browser launched with no profile joins any running window with the same name and
+# never finishes --dump-dom. One profile of its own keeps this probe independent of any
+# browser the reader has open.
+PROFILE = tempfile.TemporaryDirectory(prefix="script-probe-")
+
 DRIVER = """
   <script type="module">
     const out = [];
@@ -547,6 +552,7 @@ def run(body, floor, what):
         source.write_text(body)
         dump = subprocess.run(
             [find_chrome(), "--headless=new", "--disable-gpu", "--hide-scrollbars",
+             f"--user-data-dir={PROFILE.name}",
              "--virtual-time-budget=25000", f"--window-size={WINDOW}",
              "--dump-dom", source.as_uri()],
             check=True, capture_output=True, text=True,

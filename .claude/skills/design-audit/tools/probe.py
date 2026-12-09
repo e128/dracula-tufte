@@ -29,10 +29,13 @@ ROOT = pathlib.Path(__file__).resolve().parents[4]
 SWEEP_JS = r"""
 (() => {
   const de = document.documentElement;
-  const hatches = Array.from(document.querySelectorAll('pre, .table-scroll, math, .math, pre.mermaid'))
+  // Any element can be the scrollport: `table.tree` and a plain `table[tabindex="0"]`
+  // both take overflow-x from the sheet and were reported as non-hatch overflow.
+  const hatches = Array.from(document.querySelectorAll('*'))
     .filter(el => {
       const cs = getComputedStyle(el);
-      return cs.overflowX !== 'visible' || el.scrollWidth > el.clientWidth + 1;
+      return (cs.overflowX !== 'visible' || cs.overflowY !== 'visible') &&
+        (el.scrollWidth > el.clientWidth + 1 || el.scrollHeight > el.clientHeight + 1);
     });
   const overflow = [];
   for (const el of document.body.querySelectorAll('*')) {
