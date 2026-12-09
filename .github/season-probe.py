@@ -68,6 +68,10 @@ _rm = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(_rm)
 find_chrome = _rm.find_chrome
 
+# Same private profile as the other browser gates: a launch with none joins a running
+# window and never returns.
+PROFILE = tempfile.TemporaryDirectory(prefix="season-probe-")
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DARK = ["samples/dark.html", "samples/dark-conn-map.html",
         "samples/dark-timeline.html", "samples/dark-charts.html"]
@@ -266,6 +270,7 @@ def chrome_dump(page, zone=None, blink=None):
     if zone:
         env["TZ"] = zone
     args = [find_chrome(), "--headless=new", "--disable-gpu", "--hide-scrollbars",
+            f"--user-data-dir={PROFILE.name}",
             "--virtual-time-budget=20000", "--window-size=1400,1200"]
     if blink:
         args.append(f"--blink-settings={blink}")

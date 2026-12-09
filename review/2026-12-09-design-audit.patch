@@ -1,0 +1,88 @@
+diff --git a/.github/render-modes.py b/.github/render-modes.py
+index 19b8383..613a42c 100644
+--- a/.github/render-modes.py
++++ b/.github/render-modes.py
+@@ -174,9 +174,16 @@ def strip_scripts(html):
+     return re.sub(r"<script\b[^>]*>.*?</script>", "", html, flags=re.S)
+ 
+ 
++# A Chromium launch with no profile of its own joins any running browser with the same
++# name and exits 2 on --screenshot, so this gate failed whenever a browser window was
++# open. One profile of its own keeps it independent of whatever the reader has running.
++PROFILE = tempfile.TemporaryDirectory(prefix="render-modes-")
++
++
+ def render(chrome, source, outfile):
+     subprocess.run(
+         [chrome, "--headless=new", "--disable-gpu", "--hide-scrollbars",
++         f"--user-data-dir={PROFILE.name}",
+          "--virtual-time-budget=8000", "--window-size=1400,1200",
+          f"--screenshot={outfile}", source.as_uri()],
+         check=True, capture_output=True,
+diff --git a/.github/script-probe.py b/.github/script-probe.py
+index 3dedac7..bd5ab0d 100644
+--- a/.github/script-probe.py
++++ b/.github/script-probe.py
+@@ -72,6 +72,11 @@ CHARTS = ROOT / "samples/dark-charts.html"
+ # assertion, not an incidental setting.
+ WINDOW = "1400,1200"
+ 
++# A browser launched with no profile joins any running window with the same name and
++# never finishes --dump-dom. One profile of its own keeps this probe independent of any
++# browser the reader has open.
++PROFILE = tempfile.TemporaryDirectory(prefix="script-probe-")
++
+ DRIVER = """
+   <script type="module">
+     const out = [];
+@@ -547,6 +552,7 @@ def run(body, floor, what):
+         source.write_text(body)
+         dump = subprocess.run(
+             [find_chrome(), "--headless=new", "--disable-gpu", "--hide-scrollbars",
++             f"--user-data-dir={PROFILE.name}",
+              "--virtual-time-budget=25000", f"--window-size={WINDOW}",
+              "--dump-dom", source.as_uri()],
+             check=True, capture_output=True, text=True,
+diff --git a/.github/season-probe.py b/.github/season-probe.py
+index 7759976..a8209c8 100644
+--- a/.github/season-probe.py
++++ b/.github/season-probe.py
+@@ -68,6 +68,10 @@ _rm = importlib.util.module_from_spec(_spec)
+ _spec.loader.exec_module(_rm)
+ find_chrome = _rm.find_chrome
+ 
++# Same private profile as the other browser gates: a launch with none joins a running
++# window and never returns.
++PROFILE = tempfile.TemporaryDirectory(prefix="season-probe-")
++
+ ROOT = pathlib.Path(__file__).resolve().parent.parent
+ DARK = ["samples/dark.html", "samples/dark-conn-map.html",
+         "samples/dark-timeline.html", "samples/dark-charts.html"]
+@@ -266,6 +270,7 @@ def chrome_dump(page, zone=None, blink=None):
+     if zone:
+         env["TZ"] = zone
+     args = [find_chrome(), "--headless=new", "--disable-gpu", "--hide-scrollbars",
++            f"--user-data-dir={PROFILE.name}",
+             "--virtual-time-budget=20000", "--window-size=1400,1200"]
+     if blink:
+         args.append(f"--blink-settings={blink}")
+diff --git a/tufte-dracula.css b/tufte-dracula.css
+index e8f48bf..8b96792 100644
+--- a/tufte-dracula.css
++++ b/tufte-dracula.css
+@@ -145,6 +145,7 @@
+       padding: 0; background: var(--code-bg); color: var(--label); border: 1px solid var(--rule);
+       border-radius: var(--radius-sm); cursor: pointer; }
+     .copy-code:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
++    .copy-code:active { scale: 0.96; }
+     :is(blockquote, th, summary, h2, h6) :is(code, pre, kbd, samp) { font-style: normal; }
+     :is(pre, code) :is(.hljs-keyword, .hljs-built_in, .hljs-literal, .hljs-selector-tag, .hljs-operator,
+       .kw, .cf, .op, .bu, .k, .kc, .kd, .kn, .kp, .kr, .o, .ow,
+@@ -412,6 +413,7 @@
+     table.heatmap td { padding: 0; text-align: center; vertical-align: middle; }
+     table.heatmap td.score { padding-inline: var(--space-3); text-align: end; white-space: nowrap;
+       background: linear-gradient(var(--purple) 0 0) no-repeat left bottom / var(--bar, 0) 0.2em; }
++    [dir="rtl"] table.heatmap td.score { background-position: right bottom; }
+     .hm { display: block; inline-size: 1.6rem; block-size: 1.6rem; margin: auto; border-radius: var(--radius-sm);
+       background: linear-gradient(var(--purple) 0 0) no-repeat bottom / 100% var(--h, 0), var(--code-bg); }
+     .hm.full { --h: 100%; }

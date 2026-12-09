@@ -1,6 +1,6 @@
 ---
 name: design-audit
-description: Periodic design review for the Dracula-Tufte template. Audits payload changes, researches current CSS and design practice against settled NOTES.md decisions, and writes a dated report and unapplied patch. Rechecks current W3C, ISO/IEC, ETSI, and Baseline status on every run. Includes Core Web Vitals, responsive usability, current WCAG Level A/AA and relevant AAA criteria, manual accessibility checks, and prose-rule sweeps. Renders new or changed components. Use for design audits, CSS pattern reviews, WCAG checks, and refresh reviews.
+description: Periodic design review for the Dracula-Tufte template. Audits payload changes, researches current CSS and design practice against settled NOTES.md decisions, and writes a dated report and unapplied patch. Rechecks current W3C, ISO/IEC, ETSI, and Baseline status on every run. Includes Core Web Vitals, responsive usability, current WCAG Level A/AA and relevant AAA criteria, manual accessibility checks, and prose-rule sweeps. Renders new or changed components. Runs the color judgment sweep: accent coverage, the greyscale test, scale and role naming, state coverage, and shadow and neutral tinting. Use for design audits, CSS pattern reviews, WCAG checks, and refresh reviews.
 ---
 
 # Design audit: settled decisions vs current practice
@@ -201,6 +201,32 @@ when it sits in a media block above the rule it means to beat: a media query add
 specificity, so the base rule wins on source order. The arithmetic can be right while the
 rendering is wrong. NOTES.md records the same trap for the `.scorecard` container query and
 for the `@media (hover: hover)` position.
+
+### Topic 1 in particular: the color judgment sweep
+
+The palette gate answers "does this pair clear its ratio". It cannot answer "does this palette
+do its job". Run these checks on every audit. Measure with the render probe above unless a row
+names a shell command. Report the result under Topic 1, and classify each finding with the
+ordinary taxonomy. None of these rows reopens a settled decision: a fix that would change
+`--page-width`, the type scale, or a NOTES.md prohibition is a Step 5 challenge instead.
+
+| Check | Measure | Finding when |
+| --- | --- | --- |
+| Muted field, accent only where attention belongs | Screenshot `samples/dark.html` and its forced-light counterpart, read every pixel in OKLCH, and report the share above chroma 0.06 as accent coverage | Accent coverage exceeds 10 percent of drawn area. Report the measured number and the tokens behind it. Calibrate the threshold on the first run and record the baseline in the report |
+| Greyscale test | Render the same page with `filter: grayscale(1)` on the root and screenshot it. Compare against the color render | Hierarchy or state collapses in greyscale. Heading, body, and muted text blend into one value; `.verdict`, `.badge`, `.verified` and `.unverified` lose their cue. This is the render form of 1.4.1, so cross-reference that row rather than counting it twice |
+| Scale, not invented shades | For every color added in the Step 2 delta, match its value against `:root` and `tokens.css` | A new value sits within 0.02 L and 0.01 chroma of an existing token. That is a duplicate, and the fix is to use the token |
+| Role names, not appearance names | Read the token names added in the delta | A name encodes appearance (`--grey-500`, `--dark-blue`) instead of a job (`--text-secondary`, `--error`) |
+| One color for everything clickable | Read every rule that colors `a`, a button, or a tag | Two different accent tokens serve the same clickable role. The same accent must not also decorate non-interactive headings or icons |
+| Every state designed | For each interactive component the delta touches, confirm default, hover, focus-visible, active and disabled | A state is missing. `filter.js`'s input and the mermaid zoom button are the standing instances to recheck |
+| Dark mode is not an inversion | Read `scripts/maintain.nu check`'s forced-light fixture and dump the light surface values | A ground is pure `#000` or `#fff`, or the light mode reuses the dark mode chroma unchanged. Light surfaces carry depth through slight lightness steps and lower chroma |
+| Perceptual lightness, not one L per step | Read how the scale sets lightness across hues | Every hue uses the same L at the same step number. Equal L does not read as equal brightness, so this needs a render to show it and a hue-aware adjustment to fix |
+| Tinted neutrals | Dump the neutral tokens and read their chroma | A neutral carries zero chroma, or neutral chroma points away from the brand hue. Dracula's neutrals lean to the palette's own hue |
+| Tinted shadows | `rg -n 'box-shadow|text-shadow' tufte-dracula.css` then `rg -n 'rgba\(0, ?0, ?0|#000\b' tufte-dracula.css` | A shadow is pure black at some alpha instead of carrying the ground hue |
+| Contrast in place, never as a swatch pair | Cross-reference the palette gate and AGENTS.md's gamma note | A contrast claim was computed from two token values without their composited ground. Do not re-run the gate, cite it |
+| Charts label series, they do not color them | Read `accTitle` and `accDescr` and the node labels in the mermaid fixtures | A diagram distinguishes its series by fill alone, with no label, pattern or position cue |
+
+**60-30-10 is a heuristic, not a standard.** Report the measured dominant, secondary and accent
+split and its movement between audits. Never report a departure from it as a conformance failure.
 
 ### Fixed responsive usability sweep
 
@@ -481,7 +507,8 @@ every audit, including targets not currently used by the stylesheet.
 
 ### Step 3 report format
 
-The report has one section for each of the seven topics, followed by `## Standards status`,
+The report has one section for each of the seven topics, with Topic 1 carrying the color
+judgment sweep table, followed by `## Standards status`,
 `## Modern CSS Baseline review`, `## Responsive usability sweep`, `## Accessibility tool and
 keyboard checks`, and `## WCAG conformance sweep`. Add a separate AAA table under
 `## WCAG conformance sweep`. Include every relevant A and AA criterion from the current

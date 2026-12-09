@@ -330,9 +330,13 @@ def markdown-links-ok [] {
     print $"found only ($links | length) intramarkdown anchor links, refusing to pass vacuously"
     $ok = false
   }
+  # `path expand` resolves symlinks, so a checkout under /tmp makes the expanded target
+  # live under /private/tmp while ROOT keeps the /tmp spelling, and the gate aborts with
+  # "not a parent of the input path". Resolve ROOT once and compare against that.
+  let root = ($ROOT | path expand)
   for l in $links {
-    let target = (if $l.file == null { $ROOT | path join $l.from } else { $l.dir | path join $l.file | path expand })
-    let want = ($target | path relative-to $ROOT)
+    let target = ((if $l.file == null { $ROOT | path join $l.from } else { $l.dir | path join $l.file }) | path expand)
+    let want = ($target | path relative-to $root)
     if not ($target | path exists) {
       print $"LINK: ($l.from) points at ($l.file), which does not exist"
       $ok = false

@@ -174,9 +174,16 @@ def strip_scripts(html):
     return re.sub(r"<script\b[^>]*>.*?</script>", "", html, flags=re.S)
 
 
+# A Chromium launch with no profile of its own joins any running browser with the same
+# name and exits 2 on --screenshot, so this gate failed whenever a browser window was
+# open. One profile of its own keeps it independent of whatever the reader has running.
+PROFILE = tempfile.TemporaryDirectory(prefix="render-modes-")
+
+
 def render(chrome, source, outfile):
     subprocess.run(
         [chrome, "--headless=new", "--disable-gpu", "--hide-scrollbars",
+         f"--user-data-dir={PROFILE.name}",
          "--virtual-time-budget=8000", "--window-size=1400,1200",
          f"--screenshot={outfile}", source.as_uri()],
         check=True, capture_output=True,
