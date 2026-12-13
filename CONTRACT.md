@@ -218,7 +218,7 @@ the stylesheet or the payload scripts ever reads a date.
 
 ## 2. Emit this markup
 
-Forty-three requirements. No stylesheet change can supply any of them. Most name a string to search
+Forty-four requirements. No stylesheet change can supply any of them. Most name a string to search
 for in a fixture, so you have a working example instead of only a sentence. The few with no fixture
 yet say so.
 
@@ -526,7 +526,14 @@ wrong by v1.38.1, and every check stayed green. A search string survives regener
       caption on `--surface-alt` is measured in all four modes. The image carries an
       `aspect-ratio`, so its box is reserved before the file arrives and nothing below it moves.
       The image itself is the one part of the tile the sheet cannot write: supply a real `alt` (in
-      `samples/dark.html`, search `class="hero"`).
+      `samples/dark.html`, search `class="hero"`). The sheet draws the tile's notched hairline; do
+      not add a frame of your own.
+
+- [ ] A card that wants the corner-tick frame carries `class="frame"`; an interactive block adds
+      `frame-link`, or is any `details` other than `details.deep`, which takes the link ticks
+      automatically. The frame draws four corner marks and no enclosure, and it does not replace
+      the card's own border. Do not put it on `.scorecard` or another bar-only passive block
+      (in `samples/dark.html`, search `class="layer-card frame"`).
 
 - [ ] A `.layer-stack` is an `<ol>` carrying `role="list"`, one `li.layer` per layer in the order a
       request crosses them, each holding a `div.layer-name` and a `div.layer-cards`, and the last
@@ -594,6 +601,7 @@ with `git tag`, so a skipped row fails the build. Add the row in the release com
 
 | since | your generator must now |
 | --- | --- |
+| v1.78.0 | nothing is required. **A card frame vocabulary ships: `.frame` draws four corner ticks, `.frame-link` draws the same marks in `--link`, and any `details` other than `details.deep` takes the link ticks automatically. The image tile's rule is now a notched hairline.** Regenerate pages whose inline stylesheet predates this payload to pick it up. No markup change is required; `.frame` is opt-in and adds no border, fill, or shadow. |
 | v1.77.1 | nothing is required. **Two payload rules change: the copy button gains a pressed state, and a heatmap score bar fills from the right under `dir="rtl"`.** No markup change is required. Regenerate any page whose inline stylesheet predates this payload to pick both up. |
 | v1.77.0 | Regenerate pages that inline `mermaid.js` to update Mermaid from 12.3.0 to 12.4.0. No markup change is required. |
 | v1.76.0 | nothing is required. **A Passenger theme target ships, with the base theme and one theme per season, each carrying its dark and light palettes in one file.** The new `themes/passenger/` folder is a Passenger theme source: add it in Settings, Appearance, Theme sources, then choose a theme. Every seasonal theme is selected by hand and never follows the calendar. None of it is part of the payload. |
@@ -603,7 +611,6 @@ with `git tag`, so a skipped row fails the build. Add the row in the release com
 | v1.72.1 | nothing breaks. **The contract history is corrected and the fixtures now demonstrate `translate="no"`.** The release table is rebuilt to the last ten tags, with the missing rows for `v1.71.0`, `v1.68.1`, `v1.67.0`, `v1.66.0` and `v1.65.0`. § 2 now requires `translate="no"` on every `<pre>` and `<code>`, and every fixture carries it. `check` and the `contract` workflow compare the table with `git tag`, so a skipped row fails the build. The payload changes only in its version stamp; regenerate pages whose inline stylesheet predates this payload. |
 | v1.72.0 | nothing is required. **A Poland palette ships behind `data-season`, and the calendar gains override rows.** May 3, August 15, November 11 and December 6 select `poland`; May 3, November 11 and December 6 sit inside the Chartreuse, Thanksgiving and Christmas ranges, and August 15 stands alone. The override rows come first, so they win the days they share with a base range. A page that pasted the v1.70 snippet keeps its old calendar until it copies the block in § 1 again. The palette applies on screen only, and a reader who asks for more contrast, and any printed page, keeps the existing palette. Every template-bearing theme target gains a Poland variant, and Rider gains a dark and a light one, selected by hand. None of them is part of the payload. |
 | v1.71.0 | nothing. **Every Rider season ships a light variant.** Rider was the one target that carried a dark and a light theme plus one dark theme per season, so each season now lands as a pair rendered from its `light-<season>` palette, with the matching `themeProvider` and jar entries. § 1 step 6 records the extra row. None of it is part of the payload. |
-| v1.70.0 | nothing is required. **Three seasonal palettes ship behind `data-season` values, and nothing you already emit changes.** St Patrick runs from March 1 through March 17, Chartreuse from May 1 through May 16, and Independence Day from June 28 through July 4. A page without the head snippet in § 1 never turns them on; to follow the calendar, paste the updated snippet before the `<style>` block. The palette applies on screen only, and a reader who asks for more contrast, and any printed page, keeps the existing palette. Every template-bearing theme target gains one dark-family variant per season, selected by hand. None of them is part of the payload. |
 
 
 ## 4. Regenerate on a byte compare, not a version string

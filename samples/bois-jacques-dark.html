@@ -6,7 +6,7 @@
   <title>Tufte-Dracula component sample: forced Bois Jacques dark preview</title>
   <meta name="generated-by" content="scripts/build-sample.nu"/>
   <style>
-    /* Dracula-Tufte (muted) v1.77.1 */
+    /* Dracula-Tufte (muted) v1.78.0 */
     @layer tufte-dracula {
     @font-face {
       font-family: 'Source Serif 4'; font-style: normal; font-weight: 200 900;
@@ -274,10 +274,38 @@
     figure { margin: var(--space-6) 0; }
     figcaption, caption { font-size: 1rem; line-height: 1.4; color: var(--label); text-align: start; text-wrap: pretty; }
     figcaption { margin-top: 0.4rem; }
-    .hero { margin: var(--space-6) 0; border: 1px solid var(--rule-light); border-radius: var(--radius); background: var(--surface-alt); }
+    .hero { margin: var(--space-6) 0; border: 1px solid var(--rule-light); border-radius: var(--radius); background: var(--surface-alt); position: relative; }
     .hero > img { display: block; width: 100%; aspect-ratio: 21 / 9; object-fit: cover;
       border-radius: calc(var(--radius) - 1px) calc(var(--radius) - 1px) 0 0; box-shadow: none; }
     .hero > figcaption { margin: 0; padding: var(--space-4); }
+    @supports (mask-composite: exclude) or (-webkit-mask-composite: xor) {
+      .hero { border-color: transparent; }
+      .hero::before { content: ""; position: absolute; inset: 0; pointer-events: none; padding: 1px;
+        background: linear-gradient(135deg, var(--rule-light), var(--rule) 32%, var(--rule) 68%, var(--rule-light));
+        border-radius: inherit;
+        -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+        -webkit-mask-composite: xor;
+        mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+        mask-composite: exclude;
+        clip-path: polygon(15px 0, 100% 0, 100% 100%, 0 100%, 0 15px); }
+    }
+    :is(.frame, .frame-link, details:not(.deep)) { position: relative; }
+    :is(.frame, .frame-link, details:not(.deep)) { --frame-tick: var(--rule-light);
+      --frame-tick-dim: color-mix(in oklab, var(--rule-light) 65%, transparent); }
+    :is(.frame-link, details:not(.deep)) { --frame-tick: var(--link);
+      --frame-tick-dim: color-mix(in oklab, var(--link) 65%, transparent); }
+    :is(.frame, .frame-link, details:not(.deep))::after {
+      content: ""; position: absolute; inset: -1px; pointer-events: none;
+      background:
+        linear-gradient(var(--frame-tick), var(--frame-tick)) left top / 14px 1.5px no-repeat,
+        linear-gradient(var(--frame-tick), var(--frame-tick)) left top / 1.5px 14px no-repeat,
+        linear-gradient(var(--frame-tick), var(--frame-tick)) right bottom / 14px 1.5px no-repeat,
+        linear-gradient(var(--frame-tick), var(--frame-tick)) right bottom / 1.5px 14px no-repeat,
+        linear-gradient(var(--frame-tick-dim), var(--frame-tick-dim)) right top / 8px 1px no-repeat,
+        linear-gradient(var(--frame-tick-dim), var(--frame-tick-dim)) right top / 1px 8px no-repeat,
+        linear-gradient(var(--frame-tick-dim), var(--frame-tick-dim)) left bottom / 8px 1px no-repeat,
+        linear-gradient(var(--frame-tick-dim), var(--frame-tick-dim)) left bottom / 1px 8px no-repeat;
+    }
     caption { font-style: italic; padding-block-end: 0.3rem; }
     :is(figcaption, caption) .byline { display: block; font-size: 1em; margin: 0.15rem 0 0; }
     table:has(caption) { box-shadow: 0 1px 0 var(--rule); }
@@ -1115,6 +1143,9 @@
       }
     }
     @media (forced-colors: active) {
+      .hero { border-color: CanvasText; }
+      .hero::before { display: none; }
+      :is(.frame, .frame-link, details:not(.deep)) { --frame-tick: CanvasText; --frame-tick-dim: CanvasText; }
       code, kbd, .verdict, .badge, .kicker, .icon-chip, .step-node, .layer-end { border: 1px solid currentColor; }
       .hm { border: 1px solid CanvasText; }
       pre code { border: none; }
@@ -1177,6 +1208,8 @@
       .verdict-partial { color: var(--orange); }
       .verdict-failed { color: var(--red); }
       .verdict-neutral { color: var(--muted); }
+      .hero { border-color: var(--rule-light); }
+      .hero::before, :is(.frame, .frame-link, details:not(.deep))::after { display: none; }
     }
     @media not all {
       pre.mermaid { --surface: unset; --on-surface: unset; --code-bg: unset; --purple: unset;
@@ -2459,9 +2492,9 @@ def parse(source: str) -&gt; Result:
 
     <section>
       <h2>Layer stack and coverage matrix</h2>
-      <p>A layer stack draws a path that a request crosses in order. Each <code translate="no">li.layer</code> holds a name, a caption, and one or more <code translate="no">.layer-card</code> children. A dashed <code translate="no">.optional</code> card says so in its text, because a dashed border alone fails in forced-colors mode. The CSS draws the arrow between layers, and <code translate="no">.layer-end</code> inverts the last one.</p>
+      <p>A layer stack draws a path that a request crosses in order. Each <code translate="no">li.layer</code> holds a name, a caption, and one or more <code translate="no">.layer-card</code> children. A dashed <code translate="no">.optional</code> card says so in its text, because a dashed border alone fails in forced-colors mode. The CSS draws the arrow between layers, and <code translate="no">.layer-end</code> inverts the last one. The first card opts into the corner-tick frame with <code translate="no">class="layer-card frame"</code>: four marks, no enclosure, and no extra border.</p>
       <ol class="layer-stack" role="list">
-        <li class="layer"><div class="layer-name"><strong>On the network</strong><span>the company web security service</span></div><div class="layer-cards"><div class="layer-card"><strong>Network check</strong><span>Stops requests (in the path)</span></div></div></li>
+        <li class="layer"><div class="layer-name"><strong>On the network</strong><span>the company web security service</span></div><div class="layer-cards"><div class="layer-card frame"><strong>Network check</strong><span>Stops requests (in the path)</span></div></div></li>
         <li class="layer"><div class="layer-name"><strong>In the app</strong><span>the software that sends the request</span></div><div class="layer-cards"><div class="layer-card"><strong>Platform hook</strong><span>Stops requests (in the path)</span></div><div class="layer-card optional"><strong>Check the app calls</strong><span>Optional. Gives an answer; the app decides</span></div></div></li>
         <li class="layer layer-end"><div class="layer-name"><strong>The AI model</strong><span>reads the request and answers</span></div></li>
       </ol>
@@ -2643,6 +2676,7 @@ def parse(source: str) -&gt; Result:
           <span class="label">Template component</span>
           <h3>An image tile with a headline and one call to action</h3>
           <p>The image reserves its box through <code translate="no">aspect-ratio</code>, so nothing below it moves when the file arrives.</p>
+          <p>The tile's rule is a notched hairline: the sheet draws the cut with a masked pseudo-element, so the photograph is never clipped and a focus outline inside it is never cut.</p>
           <a href="#headings">See the headings and text section</a>
         </figcaption>
       </figure>

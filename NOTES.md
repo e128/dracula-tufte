@@ -37,6 +37,7 @@ Two comments remain in the CSS. A machine reads both.
 | [Color and the contrast budget](#color-and-the-contrast-budget) | Grounds, floors, the data ramp, gamut, forced colors |
 | [Form follows role](#form-follows-role) | Filled and outlined chips, bars and boxes, the hue budget |
 | [Borrowed components](#borrowed-components) | `.kicker`, `.tag-dot`, `.live-dot`, `.icon-list`, `.step-chain`/`.step-hop`, `blockquote.pull` |
+| [Card frames](#card-frames) | The corner-tick vocabulary, the notched `.hero`, and the mask fallback |
 | [CSS charts](#css-charts) | `table.bar-chart`, the meter, the dot plot, the alpha under the number, why the pie went out, print and forced colors |
 | [Tufte's chart rules](#tuftes-chart-rules) | sparkline, small multiples, fidelity probe, declined forms |
 | [Image tiles](#image-tiles) | `.hero`, the caption below the image, the reserved box, why the radius sits on the image |
@@ -905,6 +906,51 @@ override: they color a glyph forced colors keeps drawing, so they only lose a hu
 
 **A sticky element does not take `backdrop-filter` blur**: the sticky-`th` decision above (opaque
 background required) already rules it out; blur over an opaque layer is a no-op.
+
+## Card frames
+
+**A frame is four corner ticks, not an enclosure.** `.frame` draws two 14px marks at the top-left
+and bottom-right and two 8px dimmer marks at the other corners, in `--rule-light`. `.frame-link`
+draws the same marks in `--link`. Neither adds a border, a fill, or a shadow: put the class on a
+block that already has a border, and `.scorecard` and the other bar-only passive blocks stay
+bar-only. The neutral marks use `--rule-light`; the interactive ones reuse `--link`. No new token
+and no new hue.
+
+**`details:not(.deep)` takes the link ticks by default.** The sheet already gives that element a
+border for the same reason, so the marks restate "openable" rather than invent a second meaning.
+`details.deep` is a disclosure tier with no border and stays unmarked. An `input.filter-box` cannot
+carry a pseudo-element, so the search box keeps its focus ring and no ticks.
+
+**`.hero` takes the notched hairline, and only `.hero`.** `.hero::before` redraws the tile's one
+rule with a 15px chamfer at the top-left. The element's border turns transparent so the two cannot
+double, and the ring takes a subtle `--rule-light` to `--rule` gradient so the opposite corners are
+not flat. The notch is a cut in the border, not a line drawn over the photograph: a mark whose
+legibility depended on a consumer's file is the objection that keeps headlines off image tiles.
+This is the one place the game-UI silhouette ships, because a media frame already means "this is a
+figure"; it is a form of existing ink, not a second object. It stays neutral.
+
+**The clip lives on the pseudo-element, never the card.** `clip-path` on the card would clip a focus
+outline at the edge and turn the card into a containment box, the same objection that keeps the
+image radius off `.hero`. The ring is `padding: 1px` plus two mask layers with
+`mask-composite: exclude`, so the notch is cut without touching content or focus. A render confirmed
+the 2px `--link` outline at offset 2 still draws outside the frame.
+
+**Mask fallback is `@supports`.** The ring sits inside
+`@supports (mask-composite: exclude) or (-webkit-mask-composite: xor)`. Without it the tile keeps
+today's rectangular border and no notch, rather than painting a solid one-pixel block from an
+uncomposited mask. The tick vocabulary is gradients only and needs no fallback.
+
+**Forced colors and print.** Under forced colors the ticks take `CanvasText`, because an author
+background on an empty pseudo resolves to Canvas otherwise. `.hero` keeps a `CanvasText` border
+while the ring is hidden. In print the pseudos are hidden and `.hero` restores its `--rule-light`
+border, so the notch is lost and the rectangle remains.
+
+**Rejected, not missed:** an SVG `border-image` frame (a data-URI SVG cannot inherit
+`currentColor`; a render drew it black, so it would need a baked palette per mode, the Mermaid
+problem); an SVG mask with a nine-slice (no `mask-border`); the layered panel with an inset second
+rule, gradient fill and top highlight (too much non-data ink, and the film grain was removed for the
+same reason); an outer glow (drops in print and forced colors, and it is decoration); a header tab
+or "Solo" ribbon (`.kicker` and `.badge` already label content, and a frame carries no label).
 
 ## CSS charts
 

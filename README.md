@@ -9,6 +9,14 @@ The typography adapts [tufte-css](https://edwardtufte.github.io/tufte-css/), the
 Edward Tufte. The palette comes from [Dracula](https://draculatheme.com/). This repo is not a fork
 of either one. It rewrites the ideas as one inline stylesheet with no build step.
 
+**The starting point was strict Tufte; the current house style is the author's.** The early
+versions treated the book rules as absolute: maximum data-ink, no ornament, and a measure narrow
+enough to read. The structure and the evidence-beside-the-claim habit remain. Several locations
+now choose the author's preference over a function-only reading anyway: the wide measure, the muted
+Dracula palette, the seasonal themes, the image tiles, and the corner-tick card frames. Each is a
+recorded decision in [NOTES.md](NOTES.md), not drift. Treat NOTES.md as the house rule and the
+original Tufte rule as the starting point it departed from.
+
 **Three files answer three different questions:**
 
 | file | question | audience |
@@ -94,7 +102,7 @@ A preview page is not the payload, and each says so in a banner.
 
 | File | What it is |
 | --- | --- |
-| `tufte-dracula.css` | The stylesheet payload (template v1.77.1, oklch palette). The complete `<style>…</style>` block, with its wrapper tags and its leading indent. Consumers inline it verbatim into every generated file. |
+| `tufte-dracula.css` | The stylesheet payload (template v1.78.0, oklch palette). The complete `<style>…</style>` block, with its wrapper tags and its leading indent. Consumers inline it verbatim into every generated file. |
 | `mermaid.js` | The Mermaid init script, with its `<script type="module">` wrapper. It holds the pinned CDN import, the init call, and the zoom overlay. Inline it only when the page has a mermaid fence. Bump the CDN pin here. |
 | `highlight.js` | The code highlighter, with its `<script type="module">` wrapper. It loads a pinned `highlight.js` from a CDN and highlights each `pre > code.language-NAME` block. Inline it only when the page has one. |
 | `filter.js` | The filter-box script, with its wrapper. It wires each `input.filter-box` to the siblings that follow it. Inline it only when the page has a filter box. [CONTRACT.md § 6](CONTRACT.md#6-scope-of-filterjs) states the scope. |
@@ -113,13 +121,13 @@ Both kinds resolve every path from the repo root. See [Repo layout](NOTES.md#rep
 
 ## Consumers
 
-The current release is **`v1.77.1`**. Consumers reach it through a git submodule. To refresh it,
+The current release is **`v1.78.0`**. Consumers reach it through a git submodule. To refresh it,
 run `git submodule update --remote external/dracula-tufte` and then commit the pointer.
 
 **Read [CONTRACT.md](CONTRACT.md) before you wire a generator.** It states five things:
 
 1. What to inline (§ 1).
-2. The forty-three markup requirements a generator owes (§ 2), each pointing at a string to search
+2. The forty-four markup requirements a generator owes (§ 2), each pointing at a string to search
    for in a fixture rather than at a line number.
 3. What changed in the last ten releases (§ 3).
 4. How to detect a stale artifact (§ 4).
