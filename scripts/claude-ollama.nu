@@ -1,10 +1,10 @@
 #!/usr/bin/env nu
 
-# Launch claude with an Ollama backend, default model deepseek-v4.1-flash:cloud.
+# Launch claude with an Ollama backend, default model deepseek-v4.1-flash:1214-cloud.
 # Usage: claude-ollama.nu [--model <model>] [claude args ...]
 # Args after `--model <model>` are passed through to claude unchanged.
 
-def main [--model: string = "deepseek-v4.1-flash:cloud", ...rest: string] {
+def main [--model: string = "deepseek-v4.1-flash:1214-cloud", ...rest: string] {
     with-env {
         ANTHROPIC_BASE_URL: "http://127.0.0.1:11434"
         ANTHROPIC_AUTH_TOKEN: "ollama"
