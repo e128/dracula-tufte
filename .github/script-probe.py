@@ -25,8 +25,7 @@ behaviour. It is the only check in the repo that runs the payload rather than re
   mermaid.js  (seasons) in dark, light and each season's dark and light palettes, the
               `--mermaid-scheme` token resolves to the mode's name, and the rendered diagram
               paints that mode's own palette: node fill and border, edge line and label text
-              from `mermaid-palette.json`, `darkMode` matching the scheme, and the xychart
-              line on the charts fixture
+              from `mermaid-palette.json`, and the xychart line on the charts fixture
   layout      `nav.toc` respects its 38rem cap on wide screens and clears a floated
               note stack placed before it, so the panel stays compact and avoids overlap
               (NOTES.md, Progressive disclosure)
@@ -196,6 +195,23 @@ DRIVER = """
         t('zoom-buttons-meet-44', pres.every(p => { const b = p.querySelector('.mermaid-zoom'); return Boolean(b) && meets44(b); }));
         t('mermaid-no-region-when-wide', pres.every(p => !p.hasAttribute('role')));
         t('mermaid-no-tabstop-when-wide', pres.every(p => !p.hasAttribute('tabindex')));
+        const canvas = document.createElement('canvas');
+        canvas.width = canvas.height = 1;
+        const ctx = canvas.getContext('2d');
+        const rgb = value => {
+          ctx.fillStyle = '#000';
+          ctx.fillStyle = value;
+          ctx.fillRect(0, 0, 1, 1);
+          return [...ctx.getImageData(0, 0, 1, 1).data].slice(0, 3).join(',');
+        };
+        const clusterLabel = document.querySelector('pre.mermaid .cluster-label .nodeLabel');
+        const root = document.documentElement;
+        const previous = root.style.getPropertyValue('--on-surface');
+        root.style.setProperty('--on-surface', '#010203');
+        const clusterForced = Boolean(clusterLabel) && rgb(getComputedStyle(clusterLabel).color) === '1,2,3';
+        if (previous) root.style.setProperty('--on-surface', previous);
+        else root.style.removeProperty('--on-surface');
+        t('mermaid-cluster-label-color', clusterForced);
         const svg = pres[0] && pres[0].querySelector('svg');
         const overlay = document.getElementById('mermaid-zoom');
         if (svg && overlay) {
@@ -427,48 +443,52 @@ FIDELITY_DRIVER = """
   </script>
 """
 
-# mermaid.js reads --mermaid-scheme once, at init, and picks one of eight hex maps. The base
-# driver proves a diagram renders and zooms, and says nothing about WHICH palette it painted,
-# so a seasonal token that fell through to the dark map would pass every assertion above. This
-# renders the fixture in each of the eight modes with the same condition rewrite render-modes.py
-# uses, and reads the painted result back out of the live SVG instead of trusting the source:
-# the computed stroke and fill of a flowchart node, the edge line, the label text, and the
-# xychart line, each against the hex `mermaid-palette.json` declares for that mode.
-#
-# `darkMode` has no direct readout, so it is read through a value Mermaid derives from it:
-# the tooltip rule in each SVG's own stylesheet takes its border from `mkBorder`, which
-# lightens the tooltip background by 10 points when darkMode is true and darkens it by 10 when
-# it is false. The border must sit lighter than the background in a dark scheme and darker in
-# a light one. The scheme token is asserted first, so a mode that resolves the wrong token
+# mermaid.js reads --mermaid-scheme once, at init, and picks one of the twenty-four hex maps.
+# The base driver proves a diagram renders and zooms, and says nothing about WHICH palette it
+# painted, so a seasonal token that fell through to the dark map would pass every assertion
+# above. This renders the fixture in each listed mode with the same condition rewrite
+# render-modes.py uses, and reads the painted result back out of the live SVG instead of
+# trusting the source: the computed stroke and fill of a flowchart node, the edge line, the
+# label text, and the xychart line, each against the hex `mermaid-palette.json` declares for
+# that mode. The scheme token is asserted first, so a mode that resolves the wrong token
 # fails there with its real cause.
 SEASON_DRIVER = """
   <script type="module">
     const out = [];
     const want = __WANT__;
     const t = (name, cond) => out.push('palette-' + want.mode + '-' + name + '=' + (cond ? 'PASS' : 'FAIL'));
-    const rgb = hex => 'rgb(' + [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16)).join(', ') + ')';
+    const canvas = document.createElement('canvas');
+    canvas.width = canvas.height = 1;
+    const ctx = canvas.getContext('2d');
+    const rgb = value => {
+      ctx.fillStyle = '#000';
+      ctx.fillStyle = value;
+      ctx.fillRect(0, 0, 1, 1);
+      return [...ctx.getImageData(0, 0, 1, 1).data].slice(0, 3).join(',');
+    };
     t('token', getComputedStyle(document.documentElement).getPropertyValue('--mermaid-scheme').trim() === want.scheme);
     const stop = Date.now() + 20000;
-    const kind = want.plot ? 'svg[aria-roledescription="xychart"]' : 'svg[aria-roledescription="flowchart-v2"]';
+    const kind = want.plot ? 'svg[aria-roledescription="xychart"]' : 'svg[aria-roledescription="flowchart"]';
     const svg = await new Promise(done => {
       (function poll() {
         const found = document.querySelector('pre.mermaid ' + kind);
-        if (found || Date.now() > stop) done(found); else setTimeout(poll, 250);
+        const kanban = document.querySelector('pre.mermaid svg[aria-roledescription="kanban"]');
+        if ((found && (!want.plot || kanban)) || Date.now() > stop) done(found); else setTimeout(poll, 250);
       })();
     });
     t('rendered', Boolean(svg));
     if (svg && want.plot) {
       const line = svg.querySelector('path[stroke]');
       t('line', Boolean(line) && line.getAttribute('stroke').toLowerCase() === want.plot.toLowerCase());
+      const kanban = document.querySelector('pre.mermaid svg[aria-roledescription="kanban"]');
+      const darkModeStyle = kanban ? kanban.getAttribute('style') || '' : '';
+      t('dark-mode', darkModeStyle.includes(want.dark ? 'clamp(0, l - 10' : 'clamp(0, l + 10'));
     } else if (svg) {
       const paint = (sel, prop) => { const el = svg.querySelector(sel); return el ? getComputedStyle(el)[prop] : ''; };
-      t('node-border', paint('.node rect', 'stroke') === rgb(want.nodeBorder));
-      t('node-fill', paint('.node rect', 'fill') === rgb(want.mainBkg));
-      t('edge-line', paint('.flowchart-link', 'stroke') === rgb(want.lineColor));
-      t('label-text', paint('.nodeLabel', 'color') === rgb(want.text));
-      const css = svg.querySelector('style').textContent;
-      const tip = css.match(/div\\.mermaidTooltip\\{[^}]*?background:hsl\\([^,]+,[^,]+,\\s*([\\d.]+)%\\)[^}]*?border:1px solid hsl\\([^,]+,[^,]+,\\s*([\\d.]+)%\\)/);
-      t('dark-mode', Boolean(tip) && (parseFloat(tip[2]) > parseFloat(tip[1])) === want.dark);
+      t('node-border', rgb(paint('.node rect', 'stroke')) === rgb(want.nodeBorder));
+      t('node-fill', rgb(paint('.node rect', 'fill')) === rgb(want.mainBkg));
+      t('edge-line', rgb(paint('.flowchart-link', 'stroke')) === rgb(want.lineColor));
+      t('label-text', rgb(paint('.nodeLabel', 'color')) === rgb(want.text));
     }
     const el = document.createElement('pre');
     el.id = 'script-probe';
@@ -495,6 +515,14 @@ SEASON_MODES = {
     "season-poland-light": ("light-poland", "initPolandLight"),
     "season-bois-jacques": ("bois-jacques", "initBoisJacques"),
     "season-bois-jacques-light": ("light-bois-jacques", "initBoisJacquesLight"),
+    "season-halloween": ("halloween", "initHalloween"),
+    "season-halloween-light": ("light-halloween", "initHalloweenLight"),
+    "season-aurora": ("aurora", "initAurora"),
+    "season-aurora-light": ("light-aurora", "initAuroraLight"),
+    "season-oktoberfest": ("oktoberfest", "initOktoberfest"),
+    "season-oktoberfest-light": ("light-oktoberfest", "initOktoberfestLight"),
+    "season-birthday": ("birthday", "initBirthday"),
+    "season-birthday-light": ("light-birthday", "initBirthdayLight"),
 }
 
 
@@ -600,15 +628,15 @@ def main():
         # Palettes that were never distinct would pass every per-mode check below, so
         # the maps are required to differ on the colors the driver reads before they are used.
         sections = [plots[section] for _, section in SEASON_MODES.values()]
-        for key in ("nodeBorder", "mainBkg", "lineColor", "textColor"):
-            if len({section[key]["hex"] for section in sections}) != len(sections):
-                sys.exit(f"mermaid-palette.json {key} is not distinct across the season palettes, "
-                         f"so a wrong palette would pass the season probe.")
+        keys = ("nodeBorder", "mainBkg", "lineColor", "textColor")
+        if len({tuple(section[key]["hex"] for key in keys) for section in sections}) != len(sections):
+            sys.exit("mermaid-palette.json season palettes do not have distinct colour tuples, "
+                     "so a wrong palette would pass the season probe.")
         for mode in SEASON_MODES:
             want = json.dumps(season_want(mode, plots, False))
             body = in_mode(html, mode, FIXTURE.name).replace("</body>", flag + SEASON_DRIVER.replace("__WANT__", want) + "\n</body>", 1)
             results += run(body, 6, f"{mode} palette")
-        for mode in ("season", "season-thanksgiving", "season-chartreuse", "season-st-patrick", "season-independence-day"):
+        for mode in SEASON_MODES:
             want = json.dumps(season_want(mode, plots, True))
             body = in_mode(charts, mode, CHARTS.name).replace("</body>", flag + SEASON_DRIVER.replace("__WANT__", want) + "\n</body>", 1)
             results += run(body, 3, f"{mode} xychart")

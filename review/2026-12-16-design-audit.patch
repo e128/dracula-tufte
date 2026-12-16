@@ -1,0 +1,108 @@
+diff --git a/.github/script-probe.py b/.github/script-probe.py
+index c476dce..90534d6 100644
+--- a/.github/script-probe.py
++++ b/.github/script-probe.py
+@@ -472,13 +472,17 @@ SEASON_DRIVER = """
+     const svg = await new Promise(done => {
+       (function poll() {
+         const found = document.querySelector('pre.mermaid ' + kind);
+-        if (found || Date.now() > stop) done(found); else setTimeout(poll, 250);
++        const kanban = document.querySelector('pre.mermaid svg[aria-roledescription="kanban"]');
++        if ((found && (!want.plot || kanban)) || Date.now() > stop) done(found); else setTimeout(poll, 250);
+       })();
+     });
+     t('rendered', Boolean(svg));
+     if (svg && want.plot) {
+       const line = svg.querySelector('path[stroke]');
+       t('line', Boolean(line) && line.getAttribute('stroke').toLowerCase() === want.plot.toLowerCase());
++      const kanban = document.querySelector('pre.mermaid svg[aria-roledescription="kanban"]');
++      const darkModeStyle = kanban ? kanban.getAttribute('style') || '' : '';
++      t('dark-mode', darkModeStyle.includes(want.dark ? 'clamp(0, l - 10' : 'clamp(0, l + 10'));
+     } else if (svg) {
+       const paint = (sel, prop) => { const el = svg.querySelector(sel); return el ? getComputedStyle(el)[prop] : ''; };
+       t('node-border', rgb(paint('.node rect', 'stroke')) === rgb(want.nodeBorder));
+@@ -511,6 +515,14 @@ SEASON_MODES = {
+     "season-poland-light": ("light-poland", "initPolandLight"),
+     "season-bois-jacques": ("bois-jacques", "initBoisJacques"),
+     "season-bois-jacques-light": ("light-bois-jacques", "initBoisJacquesLight"),
++    "season-halloween": ("halloween", "initHalloween"),
++    "season-halloween-light": ("light-halloween", "initHalloweenLight"),
++    "season-aurora": ("aurora", "initAurora"),
++    "season-aurora-light": ("light-aurora", "initAuroraLight"),
++    "season-oktoberfest": ("oktoberfest", "initOktoberfest"),
++    "season-oktoberfest-light": ("light-oktoberfest", "initOktoberfestLight"),
++    "season-birthday": ("birthday", "initBirthday"),
++    "season-birthday-light": ("light-birthday", "initBirthdayLight"),
+ }
+ 
+ 
+@@ -541,7 +553,7 @@ def in_mode(html, mode, name):
+ def season_want(mode, plots, charts):
+     scheme, section = SEASON_MODES[mode]
+     hexes = {k: v["hex"] for k, v in plots[section].items() if k != "_comment"}
+-    want = {"mode": mode + ("-xychart" if charts else ""), "scheme": scheme,
++    want = {"mode": mode + ("-xychart" if charts else ""), "scheme": scheme, "dark": not scheme.startswith("light"),
+             "nodeBorder": hexes["nodeBorder"], "mainBkg": hexes["mainBkg"],
+             "lineColor": hexes["lineColor"], "text": hexes["textColor"]}
+     if charts:
+@@ -616,15 +628,15 @@ def main():
+         # Palettes that were never distinct would pass every per-mode check below, so
+         # the maps are required to differ on the colors the driver reads before they are used.
+         sections = [plots[section] for _, section in SEASON_MODES.values()]
+-        for key in ("nodeBorder", "mainBkg", "lineColor", "textColor"):
+-            if len({section[key]["hex"] for section in sections}) != len(sections):
+-                sys.exit(f"mermaid-palette.json {key} is not distinct across the season palettes, "
+-                         f"so a wrong palette would pass the season probe.")
++        keys = ("nodeBorder", "mainBkg", "lineColor", "textColor")
++        if len({tuple(section[key]["hex"] for key in keys) for section in sections}) != len(sections):
++            sys.exit("mermaid-palette.json season palettes do not have distinct colour tuples, "
++                     "so a wrong palette would pass the season probe.")
+         for mode in SEASON_MODES:
+             want = json.dumps(season_want(mode, plots, False))
+             body = in_mode(html, mode, FIXTURE.name).replace("</body>", flag + SEASON_DRIVER.replace("__WANT__", want) + "\n</body>", 1)
+             results += run(body, 6, f"{mode} palette")
+-        for mode in ("season", "season-thanksgiving", "season-chartreuse", "season-st-patrick", "season-independence-day"):
++        for mode in SEASON_MODES:
+             want = json.dumps(season_want(mode, plots, True))
+             body = in_mode(charts, mode, CHARTS.name).replace("</body>", flag + SEASON_DRIVER.replace("__WANT__", want) + "\n</body>", 1)
+             results += run(body, 3, f"{mode} xychart")
+diff --git a/.github/workflows/contract-check.yml b/.github/workflows/contract-check.yml
+index 44622ae..e31ec4d 100644
+--- a/.github/workflows/contract-check.yml
++++ b/.github/workflows/contract-check.yml
+@@ -56,6 +56,11 @@ jobs:
+               || { echo "DRIFT: mermaid.js $key is not '$hex' (mermaid-palette.json)"; fail=1; }
+           done <<< "$rows"
+           grep -q "theme: 'base'" mermaid.js || { echo "mermaid.js must use theme:'base', not 'dark'"; fail=1; }
++          grep -q "htmlLabels: true" mermaid.js || { echo "mermaid.js must set htmlLabels: true for the v13 HTML labels plugin"; fail=1; }
++          if grep -q "look:" mermaid.js; then
++            echo "mermaid.js must not pass look:; Mermaid 13 removed it"
++            fail=1
++          fi
+           exit $fail
+           # No separate "must not be oklch()" gate needed, because the per-key hex match
+           # above already fails on any non-hex value.
+diff --git a/mermaid-palette.json b/mermaid-palette.json
+index aa0e68d..c76dc5b 100644
+--- a/mermaid-palette.json
++++ b/mermaid-palette.json
+@@ -1,5 +1,5 @@
+ {
+-  "_comment": "Tufte-Dracula palette in hex, for Mermaid only. Mermaid 13 validates themeVariables colours and drops a malformed value with a warning; every value here stays hex because it is a static projection of the CSS oklch() tokens, checked byte for byte against mermaid.js. `init` is the default (dark) palette and `initLight` is the same key set projected through the @media (prefers-color-scheme: light) palette; mermaid.js carries both and picks one at init from the --mermaid-scheme CSS token. Each hex is: the sRGB rendering of the matching tufte-dracula.css :root oklch() variable, computed through the Oklab -> linear sRGB matrix with gamut clipping (the conversion reproduces the 'was #xxxxxx' hex documented beside each oklch value in tufte-dracula.css). Edit tufte-dracula.css first, then recompute the affected hex here. mermaid.js carries these same values inline because it is inlined verbatim by consumers with no build step; contract-check.yml fails if the two disagree.",
++  "_comment": "Tufte-Dracula palette in hex, for Mermaid only. Mermaid 13 validates themeVariables colours and drops a malformed value with a warning; every value here stays hex because it is a static projection of the CSS oklch() tokens, checked byte for byte against mermaid.js. `init` is the default (dark) palette, `initLight` is the same key set projected through the @media (prefers-color-scheme: light) palette, and each season has its own pair of sections; mermaid.js carries every palette and picks one at init from the --mermaid-scheme CSS token. Each hex is: the sRGB rendering of the matching tufte-dracula.css :root oklch() variable, computed through the Oklab -> linear sRGB matrix with gamut clipping (the conversion reproduces the 'was #xxxxxx' hex documented beside each oklch value in tufte-dracula.css). Edit tufte-dracula.css first, then recompute the affected hex here. mermaid.js carries these same values inline because it is inlined verbatim by consumers with no build step; contract-check.yml fails if the two disagree.",
+   "init": {
+     "_comment": "mermaid.initialize({theme:'base', themeVariables:{darkMode:true, ...}}) in mermaid.js. darkMode sits inside themeVariables, where Mermaid 13 reads the theme inputs; a root-level copy is not a theme variable.",
+     "background":          { "hex": "#343746", "from": "--code-bg" },
+diff --git a/scripts/maintain.nu b/scripts/maintain.nu
+index f2b448e..81737eb 100644
+--- a/scripts/maintain.nu
++++ b/scripts/maintain.nu
+@@ -550,6 +550,8 @@ def "main check" [] {
+     }
+   }
+   if not ($js =~ "theme: 'base'") { print "mermaid.js must use theme:'base', not 'dark'"; $ok = false }
++  if not ($js =~ "htmlLabels: true") { print "mermaid.js must set htmlLabels: true for the v13 HTML labels plugin"; $ok = false }
++  if ($js =~ "look:") { print "mermaid.js must not pass look:; Mermaid 13 removed it"; $ok = false }
+ 
+   # Count occurrences, not matching lines. `grep -c` reports lines, so a second
+   # block opened on a line that already has one reads as 1 and passes.

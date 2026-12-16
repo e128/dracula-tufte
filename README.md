@@ -102,11 +102,11 @@ A preview page is not the payload, and each says so in a banner.
 
 | File | What it is |
 | --- | --- |
-| `tufte-dracula.css` | The stylesheet payload (template v1.78.0, oklch palette). The complete `<style>…</style>` block, with its wrapper tags and its leading indent. Consumers inline it verbatim into every generated file. |
-| `mermaid.js` | The Mermaid init script, with its `<script type="module">` wrapper. It holds the pinned CDN import, the init call, and the zoom overlay. Inline it only when the page has a mermaid fence. Bump the CDN pin here. |
+| `tufte-dracula.css` | The stylesheet payload (template v1.79.0, oklch palette). The complete `<style>…</style>` block, with its wrapper tags and its leading indent. Consumers inline it verbatim into every generated file. |
+| `mermaid.js` | The Mermaid init script, with its `<script type="module">` wrapper. It holds the pinned `@mermaid-js/mermaid-max` CDN import (Mermaid 13 plus its plugins and layouts, lazily loaded), the init call, and the zoom overlay. Inline it only when the page has a mermaid fence. Bump the CDN pin here. |
 | `highlight.js` | The code highlighter, with its `<script type="module">` wrapper. It loads a pinned `highlight.js` from a CDN and highlights each `pre > code.language-NAME` block. Inline it only when the page has one. |
 | `filter.js` | The filter-box script, with its wrapper. It wires each `input.filter-box` to the siblings that follow it. Inline it only when the page has a filter box. [CONTRACT.md § 6](CONTRACT.md#6-scope-of-filterjs) states the scope. |
-| `mermaid-palette.json` | Mermaid's hex palette for each `themeVariables` key, in dark, light and one variant per season, plus the `classDef` node roles. Mermaid cannot read `oklch()` or `var()`. Each entry names its `:root` source, and CI recomputes every hex. |
+| `mermaid-palette.json` | Mermaid's hex palette for each `themeVariables` key, in dark, light and one variant per season, plus the `classDef` node roles. The projection stays hex so every mode and print is byte-checked against `mermaid.js`. Each entry names its `:root` source, and CI recomputes every hex. |
 | `tokens.css` | Palette reference. Generated from the `:root` block. Do not edit it by hand. |
 | `scripts/build-sample.nu` | The regenerator. It rebuilds `tokens.css`, the fixtures and the season previews. Run it after any payload change. |
 | `samples/dark.html` | Living style fixture, and the executable specification. Generated. Do not edit it by hand. |
@@ -121,7 +121,7 @@ Both kinds resolve every path from the repo root. See [Repo layout](NOTES.md#rep
 
 ## Consumers
 
-The current release is **`v1.78.0`**. Consumers reach it through a git submodule. To refresh it,
+The current release is **`v1.79.0`**. Consumers reach it through a git submodule. To refresh it,
 run `git submodule update --remote external/dracula-tufte` and then commit the pointer.
 
 **Read [CONTRACT.md](CONTRACT.md) before you wire a generator.** It states five things:
@@ -261,7 +261,7 @@ same thing. Together they verify:
 
 - File presence, and the one-line `<style>` and `<script>` wrappers.
 - `theme: 'base'` in `mermaid.js`.
-- Both Mermaid hex palettes against `mermaid-palette.json`.
+- Every Mermaid hex palette against `mermaid-palette.json`.
 - The release gate's own refusals, through `nu scripts/maintain.nu selftest`.
 - That every generated file and every theme is freshly regenerated.
 - That every fixture pointer in [CONTRACT.md § 2](CONTRACT.md#2-emit-this-markup) still matches the
@@ -286,11 +286,11 @@ time zones, and checks that the season previews hold under any system setting.
 **One palette feeds several projections.** The `:root` block is the only source of color truth.
 `.github/palette-check.py` runs fourteen checks over it:
 
-1. Hex projections in all twelve Mermaid palettes.
+1. Hex projections in all twenty-four Mermaid palettes.
 2. The `classdef` fills, dark and light, and the letter each set paints on its own fill.
 3. The `/* was */` provenance comments.
 4. Stray hex in `mermaid.js`.
-5. Contrast floors in all eighteen modes.
+5. Contrast floors in all twenty-six modes.
 6. `--mermaid-scheme` in both directions, and the scroll breakpoint pinned across two files.
 7. The sRGB gamut ceiling.
 8. The vividness bands.

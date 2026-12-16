@@ -1,5 +1,5 @@
   <script type="module">
-    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@12.4.0/dist/mermaid.esm.min.mjs';
+    import mermaid from 'https://cdn.jsdelivr.net/npm/@mermaid-js/mermaid-max@13.0.0/dist/mermaid-max.esm.min.mjs';
     const mermaidScheme = getComputedStyle(document.documentElement).getPropertyValue('--mermaid-scheme').trim();
     const mermaidLight = mermaidScheme === 'light' || mermaidScheme.startsWith('light-');
     const mermaidFont = '"JetBrains Mono", ui-monospace, "Fira Code", monospace';
@@ -893,7 +893,7 @@
     };
     const mermaidVars = new Map([['light', mermaidLightVars], ['christmas', mermaidChristmas], ['light-christmas', mermaidChristmasLight], ['thanksgiving', mermaidThanksgiving], ['light-thanksgiving', mermaidThanksgivingLight], ['chartreuse', mermaidChartreuse], ['light-chartreuse', mermaidChartreuseLight], ['st-patrick', mermaidStPatrick], ['light-st-patrick', mermaidStPatrickLight], ['independence-day', mermaidIndependenceDay], ['light-independence-day', mermaidIndependenceDayLight], ['poland', mermaidPoland], ['light-poland', mermaidPolandLight], ['bois-jacques', mermaidBoisJacques], ['light-bois-jacques', mermaidBoisJacquesLight], ['halloween', mermaidHalloween], ['light-halloween', mermaidHalloweenLight], ['aurora', mermaidAurora], ['light-aurora', mermaidAuroraLight], ['oktoberfest', mermaidOktoberfest], ['light-oktoberfest', mermaidOktoberfestLight], ['birthday', mermaidBirthday], ['light-birthday', mermaidBirthdayLight]]);
     mermaid.initialize({
-      startOnLoad: true, theme: 'base', look: 'classic',
+      startOnLoad: true, theme: 'base', htmlLabels: true,
       securityLevel: window.mermaidSecurityLevel || 'strict',
       fontFamily: mermaidFont,
       themeVariables: {
