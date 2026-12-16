@@ -730,9 +730,9 @@ defect here, and a flat Lc threshold misapplies APCA, whose threshold falls with
 
 ### What is gated, and what is open
 
-`.github/palette-check.py` runs fourteen checks: (1) hex projections in all twelve Mermaid palettes; (2) the
+`.github/palette-check.py` runs fourteen checks: (1) hex projections in all twenty-four Mermaid palettes; (2) the
 `classdef` fills in both sets plus their painted letter; (3) `/* was */` provenance comments; (4)
-stray hex in `mermaid.js`; (5) the contrast floor in all eighteen modes against three grounds, plus rules
+stray hex in `mermaid.js`; (5) the contrast floor in all twenty-six modes against three grounds, plus rules
 and the data ramp; (6) `--mermaid-scheme` both directions, no `prefers-color-scheme` in `mermaid.js`,
 and the `(max-width: 600px)` breakpoint pinned in both files; (7) sRGB gamut for every parsed token
 in every mode; (8) the vividness bands; (9) the inverted accent-as-ground pairs; (10) the two
@@ -1327,28 +1327,36 @@ the season's dark block.
 ### Init config
 
 Use `theme: 'base'` plus explicit `themeVariables`. **Never `theme: 'dark'`**, which ignores this
-palette entirely. **Pass hex, never `oklch()`**: khroma throws and aborts init on an oklch string,
-so no diagram renders at all. Values mirror `mermaid-palette.json`, CI-enforced.
+palette entirely. **Pass hex, never `oklch()`**: the palette is a static hex map keyed by
+`themeVariables` name, mirrored in `mermaid-palette.json`, CI-enforced. Mermaid 13 validates
+theme values and drops a malformed colour with a warning, but the hex map is also what keeps every
+mode and print in step.
 
-**`look: 'classic'` is explicit, as of Mermaid v12.0.0.** Mermaid 12 changed its default look from
-`classic` to `neo` and its default layout from `dagre` to a bundled ELK. `theme: 'base'` stays
-explicit so colors don't move; `look` is pinned rather than left to follow the new default. Rendered
-side by side, `neo` adds a `filter: drop-shadow(...)` and a brighter stroke halo on every node, ink
-carrying no data, declined as ink that carries no data. **Layout is
-left unset**: every diagram now lays out with ELK by default, an upstream default this template
-accepts rather than pinning `layout: 'dagre'` to hold the old geometry (see [Large maps](#connections-map-layout)
-for what changed on the one fixture that already used ELK deliberately). **Mermaid v12 also raises
-its runtime floor to ES2024, Safari 17.4+, Node 22.12+**: this template ships no polyfill and states
-no browser matrix of its own, so that's now the floor for any page pulling Mermaid.
+**Mermaid 13 loads from `@mermaid-js/mermaid-max@13.0.0`.** Version 13 splits diagrams, plugins and
+layouts out of the plain `mermaid` CDN entry into separate packages; `mermaid-max` is the official
+bundle that pre-registers Mermaid 13 plus all first-party plugins and layouts lazily. It keeps
+`htmlLabels: true`, the ELK plugin for an explicit `layout: elk` fence, and click callbacks
+available with no extra CDN import. **`htmlLabels: true` is explicit in `initialize()`** because
+`mermaid-max` ships the HTML labels plugin installed and off by default; v13 core draws SVG text
+labels whose markup the stylesheet does not style. **`htmlLabels: true` preserves the v12 label
+markup (`.nodeLabel`, `.html-label`, `foreignObject`) that the stylesheet and probe already
+target.** **`look` is removed in v13**: passing it warns `LOOK_REMOVED`, and the theme family carries
+the geometry instead. `theme: 'base'` is one of the classic themes, so it keeps the classic
+geometry with no drop shadow; the new v13 default theme (`redux-color`) is neo geometry and is not
+used here. **Layout is left unset**, so diagrams follow v13's default `layered` engine rather than
+v12's bundled ELK default; the connections-map fixture still names `layout: elk` explicitly and
+that resolves through the pre-registered ELK plugin (see [Large maps](#connections-map-layout)).
+**Mermaid 13's lazy CDN ESM build requires ES2022 module support**: this template ships no polyfill
+and states no browser matrix of its own. Its SVG output paints through `--mermaid-*` custom
+properties and relative color functions (`color(from ...)`, `color-mix()`), so it shares the
+stylesheet's relative-color browser floor recorded above.
 
-**The `@mermaid-js/layout-elk` CDN import is gone**: Mermaid v12 bundles ELK into core, so the
-second CDN pin and the dynamic `import()` that only ran for a `layout: elk` fence are dead weight.
-Verified by rendering `samples/dark-conn-map.html`'s three-subgraph flowchart and its explicit-ELK
-diagram with the import removed: both render with no layout-loader error.
+**The separate `@mermaid-js/layout-elk` CDN import is dead weight**: `mermaid-max` pre-registers the
+13.x layout package lazily, so an explicit `layout: elk` fence needs no second import or dynamic
+`import()` beside `mermaid.initialize()`.
 
-**`darkMode` belongs inside `themeVariables`**, not root-level: `mermaidAPI` only passes
-`config.themeVariables` to `base.getThemeVariables()`, so a root-level `darkMode` never reaches the
-theme and every derived color computes light-mode.
+**`darkMode` belongs inside `themeVariables`**, not root-level: the theme reads its inputs from the
+`themeVariables` object, and a root-level copy is not a theme variable.
 
 **`fontFamily` and `fontSize` are the only non-color `themeVariables`**, none mirrored
 into `mermaid-palette.json` (nothing there to catch). `fontSize: '1rem'` tracks the reader's root
@@ -1365,11 +1373,12 @@ back; a no-op themeVariable still costs two CI gates to keep in step.
 
 ### Label measurement
 
-**`fontFamily` is set at both the config top level and in `themeVariables`, and both copies are
-load-bearing.** The themeVariable reaches the injected CSS that paints labels; the root one is what
-`calculateTextDimensions` measures with, deciding label box width. **The measurement font is the
-render font, or the arithmetic is wrong.** `sequence.noteFontFamily`/`noteFontSize` are accepted by
-`initialize()` and read back by `getConfig()` but change nothing through 11.16.1: not the fix.
+**`fontFamily` is set at both the config top level and in `themeVariables`.** The themeVariable
+paints the labels; the top-level key is the documented integrator input and v13 also copies it
+into the theme. **The measurement font is the render font, or the arithmetic is wrong.** v13
+measures labels with canvas in the browser (or its built-in tables), and the HTML labels plugin
+measures HTML, so a mismatch between the two copies would size labels from one face and paint
+another. Per-key sequence font sizes changed nothing through 11.16.1: not the fix.
 
 ### Diagram sizing
 
@@ -1423,8 +1432,9 @@ overlay dismisses on click and Escape already closes it, so a button would add a
 action and a needless focus stop.
 
 `securityLevel` defaults to `strict`, sanitizing `click` directives away; a consumer sets
-`window.mermaidSecurityLevel = 'loose'` to opt in. The overlay throws loudly when `#mermaid-zoom` is
-missing, rather than a bare `TypeError` pointing nowhere.
+`window.mermaidSecurityLevel = 'loose'` to opt in. v13 gates click callbacks behind its
+interactions plugin, which `mermaid-max` pre-registers lazily, so `loose` still opts in. The overlay
+throws loudly when `#mermaid-zoom` is missing, rather than a bare `TypeError` pointing nowhere.
 
 **Clicking a diagram opened nothing, on any fixture, until this was found.** A `data-*` "already
 wired" guard is not safe against `cloneNode`: Mermaid clones the `<svg>` at least once during its own
@@ -1441,17 +1451,19 @@ with no directive (opens as before).
 
 ### Diagram types
 
-**`packet` is not themeable through config, so CSS overrides it.** `defaultPacketStyleOptions`
-hard-codes black text on `#efefef`; neither `initialize()` nor a fence directive moves it.
-`tufte-dracula.css` overrides mermaid's id-scoped injected rule with `!important` (required, not
-convenient: id-scoping beats a page-level class rule regardless of source order). **Verify a
-mermaid override by rendered pixels, never by reading the exported SVG's own `<style>`**, which
-doesn't change even when an override is visually in effect.
+**`packet` is overridden in CSS.** Mermaid 13 now accepts `themeVariables.packet` (flat or nested),
+but the stylesheet keeps its `.packetByte`/`.packetLabel`/`.packetTitle`/`.packetBlock` override
+with `!important`: it paints from `--on-surface`, `--code-bg` and `--purple` in every palette
+and in print without mirroring ten extra keys per palette. v13 draws packet paints as presentation
+attributes and emits no injected style sheet, so the CSS still beats them; the selector also
+carries bytes and print frozen tokens. **Verify a mermaid override by rendered pixels, never by
+reading the exported SVG's own attributes or style block.**
 
 **The `xychart` title is `--label`, the same tier as a `figcaption .label`**, so a bar chart and a line chart name themselves alike. **`xychart` is themed through `themeVariables.xyChart`, and the old "cannot be fixed" entry was wrong.** The nested `xyChart` object reaches the SVG: `plotColorPalette`, the title, axis label, axis title, tick and line colors, `dataLabelColor`, `legendTextColor` and `backgroundColor` all took effect when rendered on the pinned Mermaid. Both keywords, `xychart` and `xychart-beta`, rendered the same. The fixture and the docs use `xychart`, which is the keyword the current Mermaid page uses. **`plotColorPalette` carries one color, `--data-1`.** A second series would fall outside the palette and a legend is the only key Mermaid draws, so the chart is a single `line`, the Tufte case, beside a table of its values. The keys sit flat in `mermaid-palette.json` and nested in `mermaid.js`, which the existing key-by-key gate reads as written. `script-probe.py` asserts the line stroke is the palette hex (mutated to confirm it fails without the theme). **Size the chart so the y-axis ticks have room.** Mermaid draws a tick every 5 units on a 0 to 60 axis whatever the height, and at 300px tall the labels touched. The fixture sets `height: 360` in the fence frontmatter, which leaves about 22px per label. A shorter chart needs a wider range (0 to 100 ticks every 10). **Do not shrink the label font to fit**: the tick count stays and the labels turn illegible. **Do not give the chart a second palette entry, a legend, or a bar series beside the line.**
 
-**`sankey` and `block` render in d3's Tableau10 categorical scheme**, no config surface in front of
-it. Left alone: nothing puts a category fill beside body copy.
+**`sankey` and `block` still default to d3's Tableau10 categorical scheme.** Mermaid 13 exposes
+config keys for both, but the template sets none of them and no fixture exercises overrides. Left
+alone: nothing puts a category fill beside body copy.
 
 **A dashed outline marks a node the system derives instead of stores.** It extends the dashed edge
 that already marks a conceptual connection: one line style, stated once in a legend node or in the
@@ -1486,30 +1498,27 @@ strength of a theming fix alone**: neither gap above is a CSS problem.
 
 **`usecase` (v12.0.0+, keyword `usecase-beta`) needs no new `themeVariables`, and none were added.**
 Actors and ellipses already resolve through `primaryColor`/`primaryBorderColor`/`primaryTextColor`/
-`lineColor`, verified by rendering against both palettes. A `systemBoundary` doesn't read those: Mermaid numbers boundaries from its own categorical palette, and `usecaseBoundaryBkg`/`Border` are
-only a fallback for a theme with no such palette (setting them changed nothing, confirmed by
-rendering with and without). What carries the boundary correctly instead: a `systemBoundary` renders
-with a `cluster` class like a flowchart subgraph, so the existing `pre.mermaid .cluster rect`/
-`.cluster-label` override (written for ELK, see [Large maps](#connections-map-layout)) covers it for
-free. `samples/dark.html` carries a `usecase-beta` fence with one `systemBoundary` as fixture
-coverage.
+`lineColor`, verified by rendering against both palettes. In v13 a `systemBoundary` renders with a
+`cluster` class like a flowchart subgraph, and its background and border fall back through
+`usecaseBoundaryBkg`/`Border` to `clusterBkg`/`clusterBorder`. The existing
+`pre.mermaid .cluster rect`/`.cluster-label .nodeLabel` override (see
+[Large maps](#connections-map-layout)) covers it for free. `samples/dark.html` carries a
+`usecase-beta` fence with one `systemBoundary` as fixture coverage.
 
-**`C4Context`/`Container`/`Component`/`Dynamic`/`Deployment` are not themeable here, and no fixture
-exists for any of them.** A probe render found `Person()`/`System()` painted with Mermaid's hardcoded
-C4 defaults (`#08427B`, `#1168BD`) regardless of theme, since the C4 renderer sets fill/stroke as a
-literal shape attribute: same defect class as `packet`. A relationship label rendered at `#444444`,
-failing contrast on this dark ground outright. A CSS door does exist (the `!important` route
-`packet`/ELK clusters use), but C4's several shape tiers (`person`, `external_person`, `system`,
-`external_system`, `system_db`, `system_queue`, `container`/`component` tiers) are too much surface to
-theme with no fixture to prove it against (see [Fixtures are coverage](#fixtures-are-coverage)). A
-consumer adding a C4 diagram on this dark palette should verify contrast themselves.
+**`C4Context`/`Container`/`Component`/`Dynamic`/`Deployment` have no fixture here.** Mermaid 12
+ignored the theme for C4 and painted its hardcoded defaults; v13 themes legacy C4 through the
+shared theme. No fixture exercises it yet, so it is untested here: a consumer adding a C4 diagram
+on this palette should verify contrast themselves (see [Fixtures are coverage](#fixtures-are-coverage)).
 
-**Diagram text on the page ground (not a node fill) was invisible in print**: Mermaid bakes hex into
-the SVG at init, and print is a media query with no re-render, so a dark-page-themed diagram kept
-painting `textColor` at `#f8f8f2` while `@media print` turned `--surface` white (measured: `quadrantChart` axis labels, every `sequenceDiagram` message label at about 1.0:1).
+**Diagram text on the page ground (not a node fill) was invisible in print**: Mermaid fixes a
+palette at init, and print is a media query with no re-render, so a dark-page-themed diagram kept
+painting `textColor` at `#f8f8f2` while `@media print` turned `--surface` white (measured:
+`quadrantChart` axis labels, every `sequenceDiagram` message label at about 1.0:1).
 **Recoloring the measured classes was the first fix and it covered only the diagram types the
 fixtures carried.** Giving the diagram back its own palette covers every type with no per-class
-enumeration.
+enumeration. In v13 the SVG paints through `--mermaid-*` custom properties with literal palette
+fallbacks, so the diagram still carries its init-time palette into print, and the pre.mermaid token
+freeze still governs every stylesheet rule.
 
 **The diagram is a dark object on a white page, so `@media print` treats it as one**: `pre.mermaid`
 re-declares the five tokens its own rules resolve through (`--surface`, `--on-surface`, `--code-bg`,
@@ -1579,17 +1588,13 @@ found not to exist on this diagram's edges at all (no `<marker>` in the render),
 Both diagrams carry a fixture in `samples/dark-charts.html` (search `Gantt chart` and
 `Architecture diagram`).
 
-**`xychart`, `kanban` and `timeline` accept `accTitle`/`accDescr` and never surface them, and the
-inline form corrupts `kanban`.** Written inside the fence body, `kanban` reads both lines as column
-names and draws two junk columns, `accTitle: Kanban board sample` and `accDescr: ...`, ahead of the
-real ones; `timeline` drops both in silence; `xychart` renders only its visible `title` directive,
-never an SVG `<title>`. None of the three puts the text into an SVG `<title>`, which is where the zoom
-button and a screen reader read a name from. **`mermaid.js` now reads `accTitle`/`accDescr` off the
-fence before `mermaid.initialize()` renders it, and injects an SVG `<title>` (and `<desc>`) only when
-the render left none**, so those three types gain the accessible name every other type already emits.
-The fixture writes both keys as front matter, which all three parse without drawing anything.
-`script-probe.py` asserts every `pre.mermaid` svg carries a `<title>`, mutated to confirm it fails
-before the shim. **Do not move the keys into the fence body**: `kanban` draws them as columns.
+**Mermaid 13 surfaces `accTitle`/`accDescr` natively for every diagram type, including `xychart`,
+`kanban` and `timeline`.** The fixture writes both keys as front matter, which all three parse
+without drawing anything, and every rendered SVG in `samples/` carries a `<title>` and `<desc>`.
+**`mermaid.js` still reads both keys off the fence and injects a `<title>`/`<desc>` only when a
+render left none**, as a fallback for any type that does not emit them. `script-probe.py` asserts
+every `pre.mermaid` svg carries a `<title>`. **Do not move the keys into the fence body**: `kanban`
+still draws them as columns.
 
 **`journey` renders empty on roughly one load in five, and no gate in this repo can see it.** The
 fence parses, `data-processed` is set, an `<svg>` element exists, and the `<svg>` is empty: the
@@ -1609,11 +1614,10 @@ alone for the same reason `today` was left alone above: a mood face reads as a f
 scale, not a brand category, and repainting it purple would cost the one piece of information it
 carries. Fixed in `samples/dark-charts.html` (search `User journey`).
 
-**`zenuml` does not render at all, and stays out.** Mermaid ships it as a second package
-(`@mermaid-js/mermaid-zenuml`) registered through `mermaid.registerExternalDiagrams`, not inside
-the core bundle this template imports. Adding it means a second CDN import and a load-order
-dependency against `mermaid.initialize()`, exactly the complexity the ELK move into core removed.
-Declined on the same cost basis, with no fixture and no demonstrated consumer need.
+**`zenuml` now ships inside Mermaid 13's lazy bundle, but has no fixture here.** v12 needed a second
+`@mermaid-js/mermaid-zenuml` import; v13 includes `@mermaid-js/diagram-zenuml` as a first-party
+plugin in `@mermaid-js/mermaid-max`, loaded lazily. No sample fence exercises it, so the template
+makes no rendering claim for it. Do not add a fixture without checking its themed output.
 
 ## Connections-map layout
 
@@ -1655,25 +1659,25 @@ along with each node's own `click` anchors: disqualified outright for a template
 link out to every item it names. An open subgraph still gives visual structure; it just doesn't
 reduce node count (point 4 does that).
 
-**2. Switch a large map to the ELK layout engine.** As of v12.0.0 ELK ships inside core rather than
-a separate `@mermaid-js/layout-elk` module: a
-`config: { layout: elk }` fence opts in with nothing to load
-conditionally or race against `mermaid.initialize()`. **ELK is also the default layout for every diagram naming no
-`layout` at all**, as of the same release; this template accepts that default (see
-[Init config](#mermaid)).
+**2. Switch a large map to the ELK layout engine.** Mermaid 13 moves ELK out of core into the
+optional `@mermaid-js/layout-elk` package, which the pinned `@mermaid-js/mermaid-max` bundle
+pre-registers lazily: a `config: { layout: elk }` fence opts in with nothing to load conditionally
+or race against `mermaid.initialize()`. **ELK is no longer the default layout in v13**: a diagram
+naming no `layout` uses the built-in `layered` engine (see [Init config](#mermaid)).
 
 **ELK trades width for height on an unbalanced fan-out: it does not just shrink the diagram.**
 Eighteen leaf nodes into one focus node measured `3063 x 174` under dagre vs. `2671 x 324` under ELK:
 about 13% narrower, roughly twice as tall. A map already short and wide will read taller under ELK,
 not merely narrower.
 
-**ELK clusters ignore `clusterBkg`/`clusterBorder` outright**: isolated against dagre with an
-identical subgraph and `theme: 'base'`, ELK hardcodes Mermaid's stock `#ffffde` fill, `#aaaa33`
-stroke, `#333` label text regardless of `themeVariables`. Same defect class as `packet`, so
-`tufte-dracula.css` overrides it the same way: `pre.mermaid .cluster rect` and
-`pre.mermaid .cluster-label :is(p, span)` with `!important` (Mermaid's injected rule is id-scoped).
-Verified by rendered pixels in both dark and forced-light, not by reading the exported SVG's own
-`<style>`.
+**Clusters are overridden in CSS to the sheet's tokens.** v12 ELK ignored
+`clusterBkg`/`clusterBorder` and hardcoded Mermaid's stock `#ffffde` fill, `#aaaa33` stroke and
+`#333` label text; v13 respects the theme variables, but the override stays because it pins the
+cluster ground to `--code-bg`, border to `--rule` and title to `--on-surface` across all palettes
+and print. `tufte-dracula.css` carries `pre.mermaid .cluster rect` and
+`pre.mermaid .cluster-label .nodeLabel` with `!important` (v13's HTML labels plugin renders the
+title as a `.nodeLabel` div inside `.cluster-label`). Verified by rendered pixels in both dark and
+forced-light, not by reading the exported SVG's own attributes.
 
 **3. Encode relationship type as line style, once, in a legend, not as a text label on every edge.**
 The production map carried 39 edges each labelled `technological`/`conceptual` in its own

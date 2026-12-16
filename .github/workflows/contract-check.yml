@@ -56,6 +56,11 @@ jobs:
               || { echo "DRIFT: mermaid.js $key is not '$hex' (mermaid-palette.json)"; fail=1; }
           done <<< "$rows"
           grep -q "theme: 'base'" mermaid.js || { echo "mermaid.js must use theme:'base', not 'dark'"; fail=1; }
+          grep -q "htmlLabels: true" mermaid.js || { echo "mermaid.js must set htmlLabels: true for the v13 HTML labels plugin"; fail=1; }
+          if grep -q "look:" mermaid.js; then
+            echo "mermaid.js must not pass look:; Mermaid 13 removed it"
+            fail=1
+          fi
           exit $fail
           # No separate "must not be oklch()" gate needed, because the per-key hex match
           # above already fails on any non-hex value.

@@ -383,7 +383,7 @@ def "main hover-guard" [] {
 # an exact version, never a range, and a bump that leaves one behind or loosens it is the
 # drift this keeps visible. Add a package here when an inlined file starts loading one.
 const CDN_FILES = [tufte-dracula.css mermaid.js filter.js highlight.js]
-const CDN_PACKAGES = [mermaid @highlightjs/cdn-assets @fontsource-variable/source-serif-4 @fontsource-variable/jetbrains-mono]
+const CDN_PACKAGES = [@mermaid-js/mermaid-max @highlightjs/cdn-assets @fontsource-variable/source-serif-4 @fontsource-variable/jetbrains-mono]
 
 def cdn-pins-ok [] {
   mut ok = true
@@ -550,6 +550,8 @@ def "main check" [] {
     }
   }
   if not ($js =~ "theme: 'base'") { print "mermaid.js must use theme:'base', not 'dark'"; $ok = false }
+  if not ($js =~ "htmlLabels: true") { print "mermaid.js must set htmlLabels: true for the v13 HTML labels plugin"; $ok = false }
+  if ($js =~ "look:") { print "mermaid.js must not pass look:; Mermaid 13 removed it"; $ok = false }
 
   # Count occurrences, not matching lines. `grep -c` reports lines, so a second
   # block opened on a line that already has one reads as 1 and passes.
@@ -1053,7 +1055,7 @@ def bump-pin [file: string, pkg: string, version: string] {
 }
 
 def "main mermaid" [version: string] {
-  bump-pin mermaid.js mermaid $version
+  bump-pin mermaid.js @mermaid-js/mermaid-max $version
 }
 
 def "main highlight" [version: string] {

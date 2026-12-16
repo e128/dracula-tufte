@@ -2,8 +2,8 @@
 """Fail if any hex projection of the palette drifts from the oklch source.
 
 tufte-dracula.css :root is the single source of truth. Two projections carry the
-same colors as hex, because Mermaid's color engine (khroma) throws "Unsupported
-color format" on oklch() and renders no diagram at all:
+same colors as hex, as a static projection keyed by themeVariables name;
+Mermaid 13 validates theme values and drops a malformed colour with a warning:
 
   mermaid-palette.json  - the declared hex palette, keyed by themeVariables name
   mermaid.js            - the same values inline (consumers inline it, no build)
@@ -154,8 +154,8 @@ if len(palette) < 17:
     sys.exit(f"Only parsed {len(palette)} oklch tokens from :root, expected 17.")
 
 # The light palette is the base :root overlaid with the light block's overrides, which
-# is how the cascade resolves it. mermaid.js carries both hex sets because khroma cannot
-# read a var() or an oklch(), and picks one at init from the --mermaid-scheme token.
+# is how the cascade resolves it. mermaid.js carries the hex sets as a static projection
+# and picks one at init from the --mermaid-scheme token.
 # Computed ahead of --dump (below) so the editor/terminal themes can render a real light
 # variant instead of only ever seeing the dark one.
 light_block = re.search(

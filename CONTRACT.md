@@ -571,10 +571,13 @@ not `<cite>`, which names the title of a standalone work.
 **Mermaid fences.** A `kanban` and Mermaid's own `timeline` keyword take `accTitle` and `accDescr` in a
 `---` front-matter block above the diagram keyword, both keys at column 0. Written inline, a `kanban`
 draws them as two junk columns and a `timeline` never surfaces them. A `gantt` takes
-`tickInterval 1day`, because its default spacing draws every date twice. `zenuml` does not render.
-Layout is the bundled ELK engine, so a diagram can reflow when you move from an older pin, and a
-direct import of `@mermaid-js/layout-elk` is dead weight to delete. Never pin below v1.48.1 when you
-draw a `gantt`, a `kanban` or a `timeline`, because earlier releases carry defects for all three.
+`tickInterval 1day`, because its default spacing draws every date twice. `zenuml` ships in the
+pinned v13 bundle but has no fixture here. Layout is the built-in layered engine, so a diagram can
+reflow when you move from an older pin. An explicit `layout: elk` fence resolves through the
+`@mermaid-js/layout-elk` plugin pre-registered lazily by the pinned `@mermaid-js/mermaid-max`
+bundle; a separate import of `@mermaid-js/layout-elk` is dead weight to delete. Never pin below
+v1.48.1 when you draw a `gantt`, a `kanban` or a `timeline`, because earlier releases carry defects
+for all three.
 
 **Removed or replaced.** A `<div class="pie-chart">` is an empty box. Draw a `table.bar-chart`. The
 template no longer themes a Mermaid `pie` fence. Drop any specificity hack or
@@ -601,6 +604,7 @@ with `git tag`, so a skipped row fails the build. Add the row in the release com
 
 | since | your generator must now |
 | --- | --- |
+| v1.79.0 | Regenerate pages that inline `mermaid.js` to update Mermaid from 12.4.0 to 13.0.0. No markup change is required. Mermaid 13 now loads through the pinned `@mermaid-js/mermaid-max@13.0.0` bundle and lays unset layouts out with the built-in layered engine; an explicit `layout: elk` fence still resolves through its pre-registered ELK plugin. A reader needs a browser with ES2022 module and relative color support. |
 | v1.78.0 | nothing is required. **A card frame vocabulary ships: `.frame` draws four corner ticks, `.frame-link` draws the same marks in `--link`, and any `details` other than `details.deep` takes the link ticks automatically. The image tile's rule is now a notched hairline.** Regenerate pages whose inline stylesheet predates this payload to pick it up. No markup change is required; `.frame` is opt-in and adds no border, fill, or shadow. |
 | v1.77.1 | nothing is required. **Two payload rules change: the copy button gains a pressed state, and a heatmap score bar fills from the right under `dir="rtl"`.** No markup change is required. Regenerate any page whose inline stylesheet predates this payload to pick both up. |
 | v1.77.0 | Regenerate pages that inline `mermaid.js` to update Mermaid from 12.3.0 to 12.4.0. No markup change is required. |
@@ -610,7 +614,6 @@ with `git tag`, so a skipped row fails the build. Add the row in the release com
 | v1.73.0 | repaste the head snippet to gain the Bois Jacques window. **A Bois Jacques palette ships behind `data-season="bois-jacques"`.** December 29 through January 13 select it, as two rows of one season because the window crosses the year boundary. Christmas still ends December 28, and January 14 through February 28 belong to no season. The palette applies on screen only, and a reader who asks for more contrast, and any printed page, keeps the existing palette. Every template-bearing theme target gains a Bois Jacques variant, and Rider gains a dark and a light one, selected by hand. None of them is part of the payload. |
 | v1.72.1 | nothing breaks. **The contract history is corrected and the fixtures now demonstrate `translate="no"`.** The release table is rebuilt to the last ten tags, with the missing rows for `v1.71.0`, `v1.68.1`, `v1.67.0`, `v1.66.0` and `v1.65.0`. § 2 now requires `translate="no"` on every `<pre>` and `<code>`, and every fixture carries it. `check` and the `contract` workflow compare the table with `git tag`, so a skipped row fails the build. The payload changes only in its version stamp; regenerate pages whose inline stylesheet predates this payload. |
 | v1.72.0 | nothing is required. **A Poland palette ships behind `data-season`, and the calendar gains override rows.** May 3, August 15, November 11 and December 6 select `poland`; May 3, November 11 and December 6 sit inside the Chartreuse, Thanksgiving and Christmas ranges, and August 15 stands alone. The override rows come first, so they win the days they share with a base range. A page that pasted the v1.70 snippet keeps its old calendar until it copies the block in § 1 again. The palette applies on screen only, and a reader who asks for more contrast, and any printed page, keeps the existing palette. Every template-bearing theme target gains a Poland variant, and Rider gains a dark and a light one, selected by hand. None of them is part of the payload. |
-| v1.71.0 | nothing. **Every Rider season ships a light variant.** Rider was the one target that carried a dark and a light theme plus one dark theme per season, so each season now lands as a pair rendered from its `light-<season>` palette, with the matching `themeProvider` and jar entries. § 1 step 6 records the extra row. None of it is part of the payload. |
 
 
 ## 4. Regenerate on a byte compare, not a version string
