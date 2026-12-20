@@ -35,7 +35,7 @@
     "author" : "the maintainer",
     "description" : "Dracula-Tufte (muted) theme for CotEditor.",
     "distributionURL" : "https:\/\/github.com\/e128\/dracula-tufte",
-    "license" : "MIT"
+    "license" : "LicenseRef-MITNC-1.0"
   },
   "name" : "Dracula-Tufte (Light)",
   "numbers" : {
