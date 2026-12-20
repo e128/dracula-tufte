@@ -997,7 +997,7 @@ def theme-bundle [version: string]: nothing -> path {
   let out = ($ROOT | path join "themes" "rider" "dist" $"dracula-tufte-themes-($version).zip")
   rm --force $out
   cd $ROOT
-  let z = (^zip -q -r -X $out themes -x 'themes/rider/dist/*' 'themes/vscode/dist/*' '*.in' '*.DS_Store' | complete)
+  let z = (^zip -q -r -X $out LICENSE themes -x 'themes/rider/dist/*' 'themes/vscode/dist/*' '*.in' '*.DS_Store' | complete)
   if $z.exit_code != 0 or (not ($out | path exists)) {
     print $"zip failed building ($out | path basename): ($z.stderr | str trim)"
     exit 1

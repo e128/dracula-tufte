@@ -52,7 +52,7 @@
 # Everything resolves from ROOT, never from cwd, so this runs from anywhere in the tree.
 const ROOT = path self | path dirname | path dirname
 
-# Each row is (template, output, scheme). Output is always the template minus `.in`,
+# Each row is (template, output, scheme). Theme outputs sit beside their templates,
 # but spelling both keeps the list greppable from either direction. `scheme` picks
 # which palette bare placeholders resolve against; every row not naming one defaults
 # to dark, which is every row that predates light/dark parity.
@@ -145,6 +145,7 @@ const THEMES = [
   {template: "themes/tmux/dracula-tufte-poland.conf.in", output: "themes/tmux/dracula-tufte-poland.conf", scheme: "poland"}
   {template: "themes/tmux/dracula-tufte-bois-jacques.conf.in", output: "themes/tmux/dracula-tufte-bois-jacques.conf", scheme: "bois-jacques"}
   {template: "themes/vscode/extension.vsixmanifest.in", output: "themes/vscode/extension.vsixmanifest", scheme: "dark"}
+  {template: "LICENSE", output: "themes/vscode/LICENSE.txt", scheme: "dark"}
   {template: "themes/vscode/package.json.in", output: "themes/vscode/package.json", scheme: "dark"}
   {template: "themes/vscode/themes/dracula-tufte-color-theme.json.in", output: "themes/vscode/themes/dracula-tufte-color-theme.json", scheme: "dark"}
   {template: "themes/vscode/themes/dracula-tufte-light-color-theme.json.in", output: "themes/vscode/themes/dracula-tufte-light-color-theme.json", scheme: "light"}
@@ -559,6 +560,7 @@ def render-itermcolors [palette: record, version: string, scheme: string = "dark
 #     Dracula-Tufte/lib/dracula-tufte-rider-<version>.jar
 #         META-INF/
 #         META-INF/MANIFEST.MF
+#         META-INF/LICENSE
 #         META-INF/plugin.xml
 #         dracula-tufte.theme.json
 #         dracula-tufte.xml
@@ -606,6 +608,7 @@ def package [out: path, version: string] {
   let jstage = ($stage | path join "jar")
   rm --recursive --force $stage
   mkdir ($jstage | path join "META-INF")
+  cp ($ROOT | path join "LICENSE") ($jstage | path join "META-INF" "LICENSE")
   cp ($dir | path join "META-INF" "plugin.xml") ($jstage | path join "META-INF" "plugin.xml")
   cp ($dir | path join "dracula-tufte.theme.json") ($jstage | path join "dracula-tufte.theme.json")
   cp ($dir | path join "dracula-tufte.icls") ($jstage | path join "dracula-tufte.xml")
@@ -663,7 +666,7 @@ def package [out: path, version: string] {
 
   # Files before directories: writing a file bumps its parent's mtime.
   for f in [
-    "META-INF/MANIFEST.MF" "META-INF/plugin.xml" "dracula-tufte.theme.json" "dracula-tufte.xml"
+    "META-INF/MANIFEST.MF" "META-INF/LICENSE" "META-INF/plugin.xml" "dracula-tufte.theme.json" "dracula-tufte.xml"
     "dracula-tufte-light.theme.json" "dracula-tufte-light.xml"
     "dracula-tufte-xmas.theme.json" "dracula-tufte-xmas.xml"
     "dracula-tufte-thanksgiving.theme.json" "dracula-tufte-thanksgiving.xml"
@@ -694,7 +697,7 @@ def package [out: path, version: string] {
   let jar = ($stage | path join "lib" $jar_name)
   mkdir ($stage | path join "lib")
   cd $jstage
-  let jz = (^zip -q -X $jar "META-INF/" META-INF/MANIFEST.MF META-INF/plugin.xml
+  let jz = (^zip -q -X $jar "META-INF/" META-INF/MANIFEST.MF META-INF/LICENSE META-INF/plugin.xml
     dracula-tufte.theme.json dracula-tufte.xml dracula-tufte-light.theme.json dracula-tufte-light.xml
     dracula-tufte-xmas.theme.json dracula-tufte-xmas.xml
     dracula-tufte-thanksgiving.theme.json dracula-tufte-thanksgiving.xml
@@ -773,6 +776,7 @@ def package [out: path, version: string] {
 #     extension.vsixmanifest
 #     extension/
 #       package.json
+#       LICENSE.txt
 #       readme.md
 #       themes/
 #         dracula-tufte-color-theme.json
@@ -808,6 +812,7 @@ def package-vscode [out: path, version: string] {
   rm --recursive --force $stage
   mkdir ($extension | path join "themes")
   cp ($dir | path join "package.json") ($extension | path join "package.json")
+  cp ($dir | path join "LICENSE.txt") ($extension | path join "LICENSE.txt")
   cp ($dir | path join "README.md") ($extension | path join "readme.md")
   cp ($dir | path join "themes" "dracula-tufte-color-theme.json") ($extension | path join "themes" "dracula-tufte-color-theme.json")
   cp ($dir | path join "themes" "dracula-tufte-light-color-theme.json") ($extension | path join "themes" "dracula-tufte-light-color-theme.json")
@@ -832,7 +837,7 @@ def package-vscode [out: path, version: string] {
     "extension/themes/dracula-tufte-aurora-color-theme.json"
     "extension/themes/dracula-tufte-oktoberfest-color-theme.json"
     "extension/themes/dracula-tufte-birthday-color-theme.json"
-    "extension/package.json" "extension/readme.md" "extension"
+    "extension/package.json" "extension/LICENSE.txt" "extension/readme.md" "extension"
     "extension.vsixmanifest" "[Content_Types].xml"
   ] {
     ^touch -t 198001010000 ($stage | path join $f)
@@ -841,7 +846,7 @@ def package-vscode [out: path, version: string] {
   rm --force $out
   cd $stage
   let z = (^zip -q -X $out "[Content_Types].xml" "extension.vsixmanifest"
-    "extension/" "extension/package.json" "extension/readme.md"
+    "extension/" "extension/package.json" "extension/LICENSE.txt" "extension/readme.md"
     "extension/themes/" "extension/themes/dracula-tufte-color-theme.json" "extension/themes/dracula-tufte-light-color-theme.json"
     "extension/themes/dracula-tufte-christmas-color-theme.json" "extension/themes/dracula-tufte-thanksgiving-color-theme.json" "extension/themes/dracula-tufte-chartreuse-color-theme.json" "extension/themes/dracula-tufte-st-patrick-color-theme.json" "extension/themes/dracula-tufte-independence-day-color-theme.json" "extension/themes/dracula-tufte-poland-color-theme.json" "extension/themes/dracula-tufte-bois-jacques-color-theme.json"
     "extension/themes/dracula-tufte-halloween-color-theme.json"
@@ -859,6 +864,7 @@ def content-types []: nothing -> string {
   let types = ('<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">'
     + '<Default Extension=".json" ContentType="application/json"/>'
     + '<Default Extension=".md" ContentType="text/markdown"/>'
+    + '<Default Extension=".txt" ContentType="text/plain"/>'
     + '<Default Extension=".vsixmanifest" ContentType="text/xml"/></Types>')
   ['<?xml version="1.0" encoding="utf-8"?>' $types ''] | str join "\n"
 }
