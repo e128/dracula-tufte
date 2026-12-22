@@ -1,5 +1,5 @@
   <style>
-    /* Dracula-Tufte (muted) v1.80.0 */
+    /* Dracula-Tufte (muted) v1.81.0 */
     @layer tufte-dracula {
     @font-face {
       font-family: 'Source Serif 4'; font-style: normal; font-weight: 200 900;
@@ -652,13 +652,13 @@
     }
     @media screen and (prefers-contrast: no-preference) {
       :root[data-season="christmas"] {
-        --surface:     oklch(0.270 0.035 155);
+        --surface:     oklch(0.298 0.051 159.699);
         --surface-alt: oklch(0.215 0.030 155);
         --on-surface:  oklch(0.977 0.012 95);
         --code-bg:     oklch(0.325 0.038 155);
         --label:       oklch(0.830 0.045 150);
         --muted:       oklch(0.760 0.045 150);
-        --rule-light:  oklch(0.560 0.050 155);
+        --rule-light:  oklch(0.565 0.050 155);
         --link:        oklch(0.802 0.050 232);
         --orange:      oklch(0.772 0.103 85);
         --red:         oklch(0.735 0.181 20);

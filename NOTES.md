@@ -2004,25 +2004,27 @@ condition: `screen` and `prefers-contrast: no-preference`. **Do not remove eithe
 build a seasonal high-contrast palette. It is the same stance as light mode and high contrast not
 composing.
 
-**Dark Christmas turns the surfaces pine, and light Christmas turns them cream.** The accents remap
-to holly, gold, ice and cranberry, and both blocks restate every token they change. Both clear the
-floor of the mode they sit on (4.2:1 and 4.5:1), the data ramp keeps its pinned fractions, and the
-light accents keep the 55 to 65 percent band. **Measure `--link` against the sRGB ceiling.** It is
-not in `P3_WIDENED`, so a chroma sized against the wider ruler lands at 79 percent and fails check 8.
-**Keep the light Christmas surface warm.** It sits more than twice the render tolerance from the
-plain light surface, so `render-modes.py` can tell the two apart. Pulling it back toward `#fcfcf8`
-makes that gate pass for the wrong palette.
+**Dark Christmas grounds the page in Phthalo green (`#123524`) and shapes the surfaces around it, and
+light Christmas turns them cream.** The accents remap to holly, gold, ice and cranberry, and both
+blocks restate every token they change. Both clear the floor of the mode they sit on (4.2:1 and
+4.5:1), the data ramp keeps its pinned fractions, and the light accents keep the 55 to 65 percent
+band. **Measure `--link` against the sRGB ceiling.** It is not in `P3_WIDENED`, so a chroma sized
+against the wider ruler lands at 79 percent and fails check 8. **Keep the light Christmas surface
+warm.** It sits more than twice the render tolerance from the plain light surface, so
+`render-modes.py` can tell the two apart. Pulling it back toward `#fcfcf8` makes that gate pass for
+the wrong palette.
 
 **Dark Thanksgiving turns the surfaces brown, and light Thanksgiving turns them parchment.** The
 accents remap to amber, cranberry, plum and olive. The light surface is a warm parchment
 (`#feedd8`) so it differs from both the plain light `#fcfcf8` and the light Christmas `#fdf9ea` by
 more than twice the render tolerance; three creams inside that tolerance would let `render-modes.py`
 pass the wrong palette. The dark surface stays a warm near-black (`#291b0f`), distinct from the
-Christmas pine. Both blocks restate every token they change and hold the same floors and bands.
+Phthalo green Christmas ground. Both blocks restate every token they change and hold the same floors
+and bands.
 
 **St Patrick turns the dark surfaces shamrock and the light ones mint.** The dark surface is a deep
-saturated green (`#02331d`) rather than the desaturated Christmas pine, and the light surface is a
-cool mint (`#d6f7dc`) rather than one of the warm creams or the chartreuse field, so
+saturated green (`#02331d`) rather than the Phthalo green Christmas ground, and the light surface is
+a cool mint (`#d6f7dc`) rather than one of the warm creams or the chartreuse field, so
 `render-modes.py` can tell all four apart. The accents remap to gold (`--orange`, `#e4b24d`) and
 shamrock (`--purple` and `--green` at two nearby hues), with the usual blue link and rose status
 roles. Both blocks restate every token they change and hold the mode's floor, the pinned data
@@ -2030,8 +2032,9 @@ fractions and the light accent band. Gold is an accent, never a ground: light te
 would not clear the floor.
 
 **Independence Day turns the dark surfaces navy and the light ones pale blue.** The dark ground
-(`#101d38`) is a cooler, bluer near-black than the default slate and the Christmas pine; the light
-ground (`#e8f3ff`) is a pale blue, distinct from the warm creams and the two green fields. Accents
+(`#101d38`) is a cooler, bluer near-black than the default slate and the Phthalo green Christmas
+ground; the light ground (`#e8f3ff`) is a pale blue, distinct from the warm creams and the two green
+fields. Accents
 remap to flag blue (`--purple`), flag red (`--pink` and `--red`), a teal `--green` for status, and
 gold `--orange` for the caution role. Both blocks hold the mode floor, the pinned data fractions and
 the light accent band. Dark `--purple` sits at a lower lightness than the other seasons so its

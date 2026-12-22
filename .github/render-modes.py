@@ -98,7 +98,7 @@ MODES = {
     "dark": ((), None, "#2a2b3c"),
     "light": ((LIGHT,), None, "#fcfcf8"),
     "contrast": ((CONTRAST,), None, "#2a2b3c"),
-    "season": ((SEASON,), "christmas", "#182c1f"),
+    "season": ((SEASON,), "christmas", "#123524"),
     "season-light": ((LIGHT, SEASON, SEASON_LIGHT), "christmas", "#fdf9ea"),
     "season-thanksgiving": ((SEASON,), "thanksgiving", "#291b0f"),
     "season-thanksgiving-light": ((LIGHT, SEASON, SEASON_LIGHT), "thanksgiving", "#feedd8"),
