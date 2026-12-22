@@ -3,7 +3,7 @@
     "color" : "#84cb74"
   },
   "background" : {
-    "color" : "#182c1f"
+    "color" : "#123524"
   },
   "characters" : {
     "color" : "#84cb74"
@@ -23,13 +23,13 @@
     "usesSystemSetting" : false
   },
   "invisibles" : {
-    "color" : "#415d4b"
+    "color" : "#40614d"
   },
   "keywords" : {
     "color" : "#ec7584"
   },
   "lineHighlight" : {
-    "color" : "#203628"
+    "color" : "#1b3e2c"
   },
   "metadata" : {
     "author" : "the maintainer",

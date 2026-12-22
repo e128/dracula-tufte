@@ -10,11 +10,11 @@
 # Install: copy this file to ~/.config/ghostty/themes/, then set
 #          `theme = dracula-tufte-xmas` in ~/.config/ghostty/config.
 
-background = #182c1f
+background = #123524
 foreground = #faf8ef
 
 cursor-color = #ec7584
-cursor-text = #182c1f
+cursor-text = #123524
 
 selection-background = #364d3d
 selection-foreground = #faf8ef
@@ -27,7 +27,7 @@ palette = 4=#97bef0
 palette = 5=#4ab769
 palette = 6=#9fc5d9
 palette = 7=#b3d0b8
-palette = 8=#5d7e68
+palette = 8=#5f7f69
 palette = 9=#ffa2a2
 palette = 10=#9ae28a
 palette = 11=#d3b064

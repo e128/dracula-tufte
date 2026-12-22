@@ -13,52 +13,52 @@
     <option name="ANNOTATIONS_COLOR" value="9ebaa2" />
     <option name="ANNOTATIONS_LAST_COMMIT_COLOR" value="b3d0b8" />
     <option name="CARET_COLOR" value="ec7584" />
-    <option name="CARET_ROW_COLOR" value="203628" />
+    <option name="CARET_ROW_COLOR" value="1b3e2c" />
     <option name="CONSOLE_BACKGROUND_KEY" value="0d1e13" />
     <option name="DELETED_LINES_COLOR" value="ff7a7e" />
     <option name="DOCUMENTATION_COLOR" value="243a2c" />
     <option name="FILESTATUS_ADDED" value="48d574" />
     <option name="FILESTATUS_COPIED" value="48d574" />
-    <option name="FILESTATUS_DELETED" value="5d7e68" />
-    <option name="FILESTATUS_IDEA_FILESTATUS_IGNORED" value="5d7e68" />
+    <option name="FILESTATUS_DELETED" value="5f7f69" />
+    <option name="FILESTATUS_IDEA_FILESTATUS_IGNORED" value="5f7f69" />
     <option name="FILESTATUS_IDEA_FILESTATUS_MERGED_WITH_CONFLICTS" value="ff7a7e" />
     <option name="FILESTATUS_MODIFIED" value="97bef0" />
     <option name="FILESTATUS_NOT_CHANGED_IMMEDIATE" value="97bef0" />
     <option name="FILESTATUS_UNKNOWN" value="eb8c98" />
     <option name="FOLDED_TEXT_BORDER_COLOR" value="243a2c" />
-    <option name="GUTTER_BACKGROUND" value="182c1f" />
+    <option name="GUTTER_BACKGROUND" value="123524" />
     <option name="IGNORED_ADDED_LINES_BORDER_COLOR" value="48d574" />
     <option name="IGNORED_DELETED_LINES_BORDER_COLOR" value="ff7a7e" />
     <option name="IGNORED_MODIFIED_LINES_BORDER_COLOR" value="97bef0" />
-    <option name="INDENT_GUIDE" value="2d4535" />
-    <option name="LINE_NUMBERS_COLOR" value="5d7e68" />
+    <option name="INDENT_GUIDE" value="294b39" />
+    <option name="LINE_NUMBERS_COLOR" value="5f7f69" />
     <option name="LINE_NUMBER_ON_CARET_ROW_COLOR" value="b3d0b8" />
-    <option name="METHOD_SEPARATORS_COLOR" value="2d4535" />
+    <option name="METHOD_SEPARATORS_COLOR" value="294b39" />
     <option name="MODIFIED_LINES_COLOR" value="97bef0" />
     <option name="NOTIFICATION_BACKGROUND" value="243a2c" />
     <option name="READONLY_BACKGROUND" value="0d1e13" />
     <option name="READONLY_FRAGMENT_BACKGROUND" value="0d1e13" />
-    <option name="RIGHT_MARGIN_COLOR" value="2d4535" />
-    <option name="SELECTED_INDENT_GUIDE" value="5d7e68" />
+    <option name="RIGHT_MARGIN_COLOR" value="294b39" />
+    <option name="SELECTED_INDENT_GUIDE" value="5f7f69" />
     <option name="SELECTION_BACKGROUND" value="364d3d" />
     <option name="SELECTION_FOREGROUND" value="faf8ef" />
-    <option name="SEPARATOR_ABOVE_COLOR" value="2d4535" />
-    <option name="SEPARATOR_BELOW_COLOR" value="2d4535" />
-    <option name="TEARLINE_COLOR" value="2d4535" />
-    <option name="VCS_ANNOTATIONS_COLOR_1" value="203628" />
+    <option name="SEPARATOR_ABOVE_COLOR" value="294b39" />
+    <option name="SEPARATOR_BELOW_COLOR" value="294b39" />
+    <option name="TEARLINE_COLOR" value="294b39" />
+    <option name="VCS_ANNOTATIONS_COLOR_1" value="1b3e2c" />
     <option name="VCS_ANNOTATIONS_COLOR_2" value="243a2c" />
-    <option name="VCS_ANNOTATIONS_COLOR_3" value="2d4535" />
-    <option name="VCS_ANNOTATIONS_COLOR_4" value="344d3c" />
+    <option name="VCS_ANNOTATIONS_COLOR_3" value="294b39" />
+    <option name="VCS_ANNOTATIONS_COLOR_4" value="315340" />
     <option name="VCS_ANNOTATIONS_COLOR_5" value="364d3d" />
-    <option name="VISUAL_INDENT_GUIDE" value="2d4535" />
-    <option name="WHITESPACES" value="415d4b" />
+    <option name="VISUAL_INDENT_GUIDE" value="294b39" />
+    <option name="WHITESPACES" value="40614d" />
     <option name="WHITESPACES_MODIFIED_LINES_COLOR" value="97bef0" />
   </colors>
   <attributes>
     <option name="TEXT">
       <value>
         <option name="FOREGROUND" value="faf8ef" />
-        <option name="BACKGROUND" value="182c1f" />
+        <option name="BACKGROUND" value="123524" />
       </value>
     </option>
     <option name="DEFAULT_IDENTIFIER">
@@ -193,7 +193,7 @@
     <option name="DEFAULT_REASSIGNED_PARAMETER">
       <value>
         <option name="FOREGROUND" value="d3b064" />
-        <option name="EFFECT_COLOR" value="5d7e68" />
+        <option name="EFFECT_COLOR" value="5f7f69" />
         <option name="EFFECT_TYPE" value="1" />
       </value>
     </option>
@@ -205,7 +205,7 @@
     <option name="DEFAULT_REASSIGNED_LOCAL_VARIABLE">
       <value>
         <option name="FOREGROUND" value="faf8ef" />
-        <option name="EFFECT_COLOR" value="5d7e68" />
+        <option name="EFFECT_COLOR" value="5f7f69" />
         <option name="EFFECT_TYPE" value="1" />
       </value>
     </option>
@@ -298,44 +298,44 @@
     <option name="BAD_CHARACTER">
       <value>
         <option name="FOREGROUND" value="ff7a7e" />
-        <option name="BACKGROUND" value="463c32" />
+        <option name="BACKGROUND" value="414336" />
       </value>
     </option>
     <option name="MATCHED_BRACE_ATTRIBUTES">
       <value>
         <option name="FOREGROUND" value="ec7584" />
-        <option name="BACKGROUND" value="22482e" />
+        <option name="BACKGROUND" value="1d4f32" />
       </value>
     </option>
     <option name="UNMATCHED_BRACE_ATTRIBUTES">
       <value>
         <option name="FOREGROUND" value="ff7a7e" />
-        <option name="BACKGROUND" value="463c32" />
+        <option name="BACKGROUND" value="414336" />
       </value>
     </option>
     <option name="IDENTIFIER_UNDER_CARET_ATTRIBUTES">
       <value>
-        <option name="BACKGROUND" value="364e48" />
+        <option name="BACKGROUND" value="31554c" />
       </value>
     </option>
     <option name="WRITE_IDENTIFIER_UNDER_CARET_ATTRIBUTES">
       <value>
-        <option name="BACKGROUND" value="3d462d" />
+        <option name="BACKGROUND" value="394e31" />
       </value>
     </option>
     <option name="SEARCH_RESULT_ATTRIBUTES">
       <value>
-        <option name="BACKGROUND" value="595a37" />
+        <option name="BACKGROUND" value="56603a" />
       </value>
     </option>
     <option name="TEXT_SEARCH_RESULT_ATTRIBUTES">
       <value>
-        <option name="BACKGROUND" value="4c5132" />
+        <option name="BACKGROUND" value="485736" />
       </value>
     </option>
     <option name="WRITE_SEARCH_RESULT_ATTRIBUTES">
       <value>
-        <option name="BACKGROUND" value="59423a" />
+        <option name="BACKGROUND" value="54483d" />
       </value>
     </option>
     <option name="ERRORS_ATTRIBUTES">
@@ -385,7 +385,7 @@
     </option>
     <option name="NOT_USED_ELEMENT_ATTRIBUTES">
       <value>
-        <option name="FOREGROUND" value="5d7e68" />
+        <option name="FOREGROUND" value="5f7f69" />
       </value>
     </option>
     <option name="TODO_DEFAULT_ATTRIBUTES">
@@ -411,7 +411,7 @@
     </option>
     <option name="INACTIVE_HYPERLINK_ATTRIBUTES">
       <value>
-        <option name="FOREGROUND" value="5d7e68" />
+        <option name="FOREGROUND" value="5f7f69" />
       </value>
     </option>
     <option name="FOLDED_TEXT_ATTRIBUTES">
@@ -435,7 +435,7 @@
     <option name="INLINE_PARAMETER_HINT_HIGHLIGHTED">
       <value>
         <option name="FOREGROUND" value="b3d0b8" />
-        <option name="BACKGROUND" value="364e48" />
+        <option name="BACKGROUND" value="31554c" />
       </value>
     </option>
     <option name="LIVE_TEMPLATE_ATTRIBUTES">
@@ -451,34 +451,34 @@
     </option>
     <option name="BREAKPOINT_ATTRIBUTES">
       <value>
-        <option name="BACKGROUND" value="463c32" />
+        <option name="BACKGROUND" value="414336" />
         <option name="ERROR_STRIPE_COLOR" value="ff7a7e" />
       </value>
     </option>
     <option name="EXECUTIONPOINT_ATTRIBUTES">
       <value>
-        <option name="BACKGROUND" value="224e30" />
+        <option name="BACKGROUND" value="1d5534" />
         <option name="ERROR_STRIPE_COLOR" value="48d574" />
       </value>
     </option>
     <option name="DIFF_INSERTED">
       <value>
-        <option name="BACKGROUND" value="224e30" />
+        <option name="BACKGROUND" value="1d5534" />
       </value>
     </option>
     <option name="DIFF_MODIFIED">
       <value>
-        <option name="BACKGROUND" value="314949" />
+        <option name="BACKGROUND" value="2d504d" />
       </value>
     </option>
     <option name="DIFF_DELETED">
       <value>
-        <option name="BACKGROUND" value="463c32" />
+        <option name="BACKGROUND" value="414336" />
       </value>
     </option>
     <option name="DIFF_CONFLICT">
       <value>
-        <option name="BACKGROUND" value="423f37" />
+        <option name="BACKGROUND" value="3d463b" />
       </value>
     </option>
     <option name="CONSOLE_NORMAL_OUTPUT">
@@ -524,12 +524,12 @@
     </option>
     <option name="LOG_VERBOSE_OUTPUT">
       <value>
-        <option name="FOREGROUND" value="5d7e68" />
+        <option name="FOREGROUND" value="5f7f69" />
       </value>
     </option>
     <option name="LOG_EXPIRED_ENTRY">
       <value>
-        <option name="FOREGROUND" value="5d7e68" />
+        <option name="FOREGROUND" value="5f7f69" />
       </value>
     </option>
     <option name="CONSOLE_BLACK_OUTPUT">
@@ -574,7 +574,7 @@
     </option>
     <option name="CONSOLE_DARKGRAY_OUTPUT">
       <value>
-        <option name="FOREGROUND" value="5d7e68" />
+        <option name="FOREGROUND" value="5f7f69" />
       </value>
     </option>
     <option name="CONSOLE_RED_BRIGHT_OUTPUT">
