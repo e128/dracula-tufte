@@ -319,6 +319,4 @@ not add a copy.
 
 ## License
 
-This project uses the [MITNC-1.0 license](./LICENSE). It is source-available,
-not open source. Earlier releases remain available under their original MIT
-license. Third-party components keep their own licenses.
+MIT, see [LICENSE](./LICENSE).

@@ -4,7 +4,7 @@
   "description": "The muted Dracula-Tufte palette as a VS Code color theme.",
   "version": "1.82.0",
   "publisher": "dracula-tufte",
-  "license": "SEE LICENSE IN LICENSE.txt",
+  "license": "MIT",
   "engines": {
     "vscode": "^1.75.0"
   },
