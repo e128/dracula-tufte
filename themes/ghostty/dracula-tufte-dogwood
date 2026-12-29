@@ -1,0 +1,37 @@
+# Dracula-Tufte (muted) Dogwood: Ghostty theme
+#
+# Every value is the sRGB rendering of a tufte-dracula.css :root oklch() token,
+# computed with .github/palette-check.py's oklch_to_hex. Values come from the
+# seasonal block behind data-season="dogwood". Bright ANSI slots that have no
+# token of their own are the same hue and chroma at L + 0.07.
+#
+# This is a seasonal theme selected by hand, not a calendar switch.
+#
+# Install: copy this file to ~/.config/ghostty/themes/, then set
+#          `theme = dracula-tufte-dogwood` in ~/.config/ghostty/config.
+
+background = #31341b
+foreground = #f7f7ef
+
+cursor-color = #e996ba
+cursor-text = #31341b
+
+selection-background = #4a4d30
+selection-foreground = #f7f7ef
+
+palette = 0=#262814
+palette = 1=#ff847e
+palette = 2=#6ed66f
+palette = 3=#d0ba67
+palette = 4=#c4acf1
+palette = 5=#b69edc
+palette = 6=#aec2e2
+palette = 7=#caccae
+palette = 8=#828365
+palette = 9=#ffaaa4
+palette = 10=#85ee86
+palette = 11=#e7b573
+palette = 12=#d9c6ff
+palette = 13=#e996ba
+palette = 14=#c4d9f9
+palette = 15=#fcfdf4

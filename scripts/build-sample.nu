@@ -23,9 +23,10 @@ const SEASON_LIGHT = "@media screen and (prefers-color-scheme: light) and (prefe
 # November and 11 is December. Dates are inclusive. An end can be a fixed day (`to`) or the nth
 # weekday of a month (`to_nth`, month, weekday, n), and a start can be fixed (`from`) or
 # the nth weekday (`from_nth`), in the same zero-based and `getDay()` conventions:
-# St Patrick runs from March 1 through March 17, Chartreuse from May 1 through May 16,
-# Independence Day from June 28 through July 4, Thanksgiving from November 1 through the
-# fourth Thursday, weekday 4, Christmas from the fourth Friday, weekday 5, through
+# St Patrick runs from March 1 through March 17, Spring Thaw from March 18 through 31,
+# April Rain from April 1 through 15, Dogwood from April 16 through 30, and Chartreuse from
+# May 1 through 16. Independence Day runs from June 28 through July 4, Thanksgiving from
+# November 1 through the fourth Thursday, weekday 4, Christmas from the fourth Friday, weekday 5, through
 # December 28, and Bois Jacques from December 29 through January 13. The year boundary is
 # two rows of one season rather than a wrapping range: the snippet compares months
 # linearly, and January is a normal month in the visitor's current year. Rows are checked
@@ -51,6 +52,9 @@ const SEASON_RANGES = [
   {season: "bois-jacques", from: [0 1], to: [0 13]}
   {season: "aurora", from: [0 14], to: [1 28]}
   {season: "st-patrick", from: [2 1], to: [2 17]}
+  {season: "spring-thaw", from: [2 18], to: [2 31]}
+  {season: "april-rain", from: [3 1], to: [3 15]}
+  {season: "dogwood", from: [3 16], to: [3 30]}
   {season: "chartreuse", from: [4 1], to: [4 16]}
   {season: "independence-day", from: [5 28], to: [6 4]}
   {season: "birthday", from: [7 25], to: [7 27]}

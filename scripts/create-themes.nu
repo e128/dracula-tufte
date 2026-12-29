@@ -157,14 +157,23 @@ const THEMES = [
   {template: "themes/vscode/themes/dracula-tufte-poland-color-theme.json.in", output: "themes/vscode/themes/dracula-tufte-poland-color-theme.json", scheme: "poland"}
   {template: "themes/vscode/themes/dracula-tufte-bois-jacques-color-theme.json.in", output: "themes/vscode/themes/dracula-tufte-bois-jacques-color-theme.json", scheme: "bois-jacques"}
   {template: "themes/zed/dracula-tufte.json.in", output: "themes/zed/dracula-tufte.json", scheme: "dark"}
+  {template: "themes/ghostty/dracula-tufte-spring-thaw.in", output: "themes/ghostty/dracula-tufte-spring-thaw", scheme: "spring-thaw"}
+  {template: "themes/ghostty/dracula-tufte-april-rain.in", output: "themes/ghostty/dracula-tufte-april-rain", scheme: "april-rain"}
+  {template: "themes/ghostty/dracula-tufte-dogwood.in", output: "themes/ghostty/dracula-tufte-dogwood", scheme: "dogwood"}
   {template: "themes/ghostty/dracula-tufte-halloween.in", output: "themes/ghostty/dracula-tufte-halloween", scheme: "halloween"}
   {template: "themes/ghostty/dracula-tufte-aurora.in", output: "themes/ghostty/dracula-tufte-aurora", scheme: "aurora"}
   {template: "themes/ghostty/dracula-tufte-oktoberfest.in", output: "themes/ghostty/dracula-tufte-oktoberfest", scheme: "oktoberfest"}
   {template: "themes/ghostty/dracula-tufte-birthday.in", output: "themes/ghostty/dracula-tufte-birthday", scheme: "birthday"}
+  {template: "themes/coteditor/Dracula-Tufte (Dark).cottheme.in", output: "themes/coteditor/Dracula-Tufte Spring Thaw (Dark).cottheme", scheme: "spring-thaw"}
+  {template: "themes/coteditor/Dracula-Tufte (Dark).cottheme.in", output: "themes/coteditor/Dracula-Tufte April Rain (Dark).cottheme", scheme: "april-rain"}
+  {template: "themes/coteditor/Dracula-Tufte (Dark).cottheme.in", output: "themes/coteditor/Dracula-Tufte Dogwood (Dark).cottheme", scheme: "dogwood"}
   {template: "themes/coteditor/Dracula-Tufte (Dark).cottheme.in", output: "themes/coteditor/Dracula-Tufte Halloween (Dark).cottheme", scheme: "halloween"}
   {template: "themes/coteditor/Dracula-Tufte (Dark).cottheme.in", output: "themes/coteditor/Dracula-Tufte Aurora (Dark).cottheme", scheme: "aurora"}
   {template: "themes/coteditor/Dracula-Tufte (Dark).cottheme.in", output: "themes/coteditor/Dracula-Tufte Oktoberfest (Dark).cottheme", scheme: "oktoberfest"}
   {template: "themes/coteditor/Dracula-Tufte (Dark).cottheme.in", output: "themes/coteditor/Dracula-Tufte Birthday (Dark).cottheme", scheme: "birthday"}
+  {template: "themes/opencode/dracula-tufte.json.in", output: "themes/opencode/dracula-tufte-spring-thaw.json", scheme: "spring-thaw"}
+  {template: "themes/opencode/dracula-tufte.json.in", output: "themes/opencode/dracula-tufte-april-rain.json", scheme: "april-rain"}
+  {template: "themes/opencode/dracula-tufte.json.in", output: "themes/opencode/dracula-tufte-dogwood.json", scheme: "dogwood"}
   {template: "themes/opencode/dracula-tufte.json.in", output: "themes/opencode/dracula-tufte-halloween.json", scheme: "halloween"}
   {template: "themes/opencode/dracula-tufte.json.in", output: "themes/opencode/dracula-tufte-aurora.json", scheme: "aurora"}
   {template: "themes/opencode/dracula-tufte.json.in", output: "themes/opencode/dracula-tufte-oktoberfest.json", scheme: "oktoberfest"}
@@ -177,13 +186,28 @@ const THEMES = [
   {template: "themes/passenger/dracula-tufte-independence-day.json.in", output: "themes/passenger/dracula-tufte-independence-day.json", scheme: "independence-day"}
   {template: "themes/passenger/dracula-tufte-poland.json.in", output: "themes/passenger/dracula-tufte-poland.json", scheme: "poland"}
   {template: "themes/passenger/dracula-tufte-bois-jacques.json.in", output: "themes/passenger/dracula-tufte-bois-jacques.json", scheme: "bois-jacques"}
+  {template: "themes/passenger/dracula-tufte-spring-thaw.json.in", output: "themes/passenger/dracula-tufte-spring-thaw.json", scheme: "spring-thaw"}
+  {template: "themes/passenger/dracula-tufte-april-rain.json.in", output: "themes/passenger/dracula-tufte-april-rain.json", scheme: "april-rain"}
+  {template: "themes/passenger/dracula-tufte-dogwood.json.in", output: "themes/passenger/dracula-tufte-dogwood.json", scheme: "dogwood"}
   {template: "themes/passenger/dracula-tufte-halloween.json.in", output: "themes/passenger/dracula-tufte-halloween.json", scheme: "halloween"}
   {template: "themes/passenger/dracula-tufte-aurora.json.in", output: "themes/passenger/dracula-tufte-aurora.json", scheme: "aurora"}
   {template: "themes/passenger/dracula-tufte-oktoberfest.json.in", output: "themes/passenger/dracula-tufte-oktoberfest.json", scheme: "oktoberfest"}
   {template: "themes/passenger/dracula-tufte-birthday.json.in", output: "themes/passenger/dracula-tufte-birthday.json", scheme: "birthday"}
+  {template: "themes/rider/dracula-tufte-spring-thaw.icls.in", output: "themes/rider/dracula-tufte-spring-thaw.icls", scheme: "spring-thaw"}
+  {template: "themes/rider/dracula-tufte-april-rain.icls.in", output: "themes/rider/dracula-tufte-april-rain.icls", scheme: "april-rain"}
+  {template: "themes/rider/dracula-tufte-dogwood.icls.in", output: "themes/rider/dracula-tufte-dogwood.icls", scheme: "dogwood"}
   {template: "themes/rider/dracula-tufte-halloween.icls.in", output: "themes/rider/dracula-tufte-halloween.icls", scheme: "halloween"}
+  {template: "themes/rider/dracula-tufte-spring-thaw.theme.json.in", output: "themes/rider/dracula-tufte-spring-thaw.theme.json", scheme: "spring-thaw"}
+  {template: "themes/rider/dracula-tufte-april-rain.theme.json.in", output: "themes/rider/dracula-tufte-april-rain.theme.json", scheme: "april-rain"}
+  {template: "themes/rider/dracula-tufte-dogwood.theme.json.in", output: "themes/rider/dracula-tufte-dogwood.theme.json", scheme: "dogwood"}
   {template: "themes/rider/dracula-tufte-halloween.theme.json.in", output: "themes/rider/dracula-tufte-halloween.theme.json", scheme: "halloween"}
+  {template: "themes/rider/dracula-tufte-spring-thaw-light.icls.in", output: "themes/rider/dracula-tufte-spring-thaw-light.icls", scheme: "light-spring-thaw"}
+  {template: "themes/rider/dracula-tufte-april-rain-light.icls.in", output: "themes/rider/dracula-tufte-april-rain-light.icls", scheme: "light-april-rain"}
+  {template: "themes/rider/dracula-tufte-dogwood-light.icls.in", output: "themes/rider/dracula-tufte-dogwood-light.icls", scheme: "light-dogwood"}
   {template: "themes/rider/dracula-tufte-halloween-light.icls.in", output: "themes/rider/dracula-tufte-halloween-light.icls", scheme: "light-halloween"}
+  {template: "themes/rider/dracula-tufte-spring-thaw-light.theme.json.in", output: "themes/rider/dracula-tufte-spring-thaw-light.theme.json", scheme: "light-spring-thaw"}
+  {template: "themes/rider/dracula-tufte-april-rain-light.theme.json.in", output: "themes/rider/dracula-tufte-april-rain-light.theme.json", scheme: "light-april-rain"}
+  {template: "themes/rider/dracula-tufte-dogwood-light.theme.json.in", output: "themes/rider/dracula-tufte-dogwood-light.theme.json", scheme: "light-dogwood"}
   {template: "themes/rider/dracula-tufte-halloween-light.theme.json.in", output: "themes/rider/dracula-tufte-halloween-light.theme.json", scheme: "light-halloween"}
   {template: "themes/rider/dracula-tufte-aurora.icls.in", output: "themes/rider/dracula-tufte-aurora.icls", scheme: "aurora"}
   {template: "themes/rider/dracula-tufte-aurora.theme.json.in", output: "themes/rider/dracula-tufte-aurora.theme.json", scheme: "aurora"}
@@ -197,10 +221,16 @@ const THEMES = [
   {template: "themes/rider/dracula-tufte-birthday.theme.json.in", output: "themes/rider/dracula-tufte-birthday.theme.json", scheme: "birthday"}
   {template: "themes/rider/dracula-tufte-birthday-light.icls.in", output: "themes/rider/dracula-tufte-birthday-light.icls", scheme: "light-birthday"}
   {template: "themes/rider/dracula-tufte-birthday-light.theme.json.in", output: "themes/rider/dracula-tufte-birthday-light.theme.json", scheme: "light-birthday"}
+  {template: "themes/tmux/dracula-tufte-spring-thaw.conf.in", output: "themes/tmux/dracula-tufte-spring-thaw.conf", scheme: "spring-thaw"}
+  {template: "themes/tmux/dracula-tufte-april-rain.conf.in", output: "themes/tmux/dracula-tufte-april-rain.conf", scheme: "april-rain"}
+  {template: "themes/tmux/dracula-tufte-dogwood.conf.in", output: "themes/tmux/dracula-tufte-dogwood.conf", scheme: "dogwood"}
   {template: "themes/tmux/dracula-tufte-halloween.conf.in", output: "themes/tmux/dracula-tufte-halloween.conf", scheme: "halloween"}
   {template: "themes/tmux/dracula-tufte-aurora.conf.in", output: "themes/tmux/dracula-tufte-aurora.conf", scheme: "aurora"}
   {template: "themes/tmux/dracula-tufte-oktoberfest.conf.in", output: "themes/tmux/dracula-tufte-oktoberfest.conf", scheme: "oktoberfest"}
   {template: "themes/tmux/dracula-tufte-birthday.conf.in", output: "themes/tmux/dracula-tufte-birthday.conf", scheme: "birthday"}
+  {template: "themes/vscode/themes/dracula-tufte-spring-thaw-color-theme.json.in", output: "themes/vscode/themes/dracula-tufte-spring-thaw-color-theme.json", scheme: "spring-thaw"}
+  {template: "themes/vscode/themes/dracula-tufte-april-rain-color-theme.json.in", output: "themes/vscode/themes/dracula-tufte-april-rain-color-theme.json", scheme: "april-rain"}
+  {template: "themes/vscode/themes/dracula-tufte-dogwood-color-theme.json.in", output: "themes/vscode/themes/dracula-tufte-dogwood-color-theme.json", scheme: "dogwood"}
   {template: "themes/vscode/themes/dracula-tufte-halloween-color-theme.json.in", output: "themes/vscode/themes/dracula-tufte-halloween-color-theme.json", scheme: "halloween"}
   {template: "themes/vscode/themes/dracula-tufte-aurora-color-theme.json.in", output: "themes/vscode/themes/dracula-tufte-aurora-color-theme.json", scheme: "aurora"}
   {template: "themes/vscode/themes/dracula-tufte-oktoberfest-color-theme.json.in", output: "themes/vscode/themes/dracula-tufte-oktoberfest-color-theme.json", scheme: "oktoberfest"}
@@ -294,6 +324,9 @@ def main [
     {out: "themes/iterm2/dracula-tufte-independence-day.itermcolors", scheme: "independence-day"}
     {out: "themes/iterm2/dracula-tufte-poland.itermcolors", scheme: "poland"}
     {out: "themes/iterm2/dracula-tufte-bois-jacques.itermcolors", scheme: "bois-jacques"}
+    {out: "themes/iterm2/dracula-tufte-spring-thaw.itermcolors", scheme: "spring-thaw"}
+    {out: "themes/iterm2/dracula-tufte-april-rain.itermcolors", scheme: "april-rain"}
+    {out: "themes/iterm2/dracula-tufte-dogwood.itermcolors", scheme: "dogwood"}
     {out: "themes/iterm2/dracula-tufte-halloween.itermcolors", scheme: "halloween"}
     {out: "themes/iterm2/dracula-tufte-aurora.itermcolors", scheme: "aurora"}
     {out: "themes/iterm2/dracula-tufte-oktoberfest.itermcolors", scheme: "oktoberfest"}
@@ -601,10 +634,8 @@ def package [out: path, version: string] {
   let stage = ($dist | path join "stage")
   let jar_name = $"dracula-tufte-rider-($version).jar"
 
-  # Inner jar first, out of its own staging tree. Twenty-four theme.json/icls pairs go in,
-  # dark, light, and dark plus light for Christmas, Thanksgiving, Chartreuse,
-  # St Patrick, Independence Day, Poland and Bois Jacques, since a JetBrains theme is one appearance per
-  # theme.json and plugin.xml registers each as its own themeProvider.
+  # Build the inner jar from its own staging tree. Each appearance has a theme.json
+  # and an icls file, and plugin.xml registers each themeProvider.
   let jstage = ($stage | path join "jar")
   rm --recursive --force $stage
   mkdir ($jstage | path join "META-INF")
@@ -642,7 +673,13 @@ def package [out: path, version: string] {
   cp ($dir | path join "dracula-tufte-poland-light.icls") ($jstage | path join "dracula-tufte-poland-light.xml")
   cp ($dir | path join "dracula-tufte-bois-jacques-light.theme.json") ($jstage | path join "dracula-tufte-bois-jacques-light.theme.json")
   cp ($dir | path join "dracula-tufte-bois-jacques-light.icls") ($jstage | path join "dracula-tufte-bois-jacques-light.xml")
+  cp ($dir | path join "dracula-tufte-spring-thaw.theme.json") ($jstage | path join "dracula-tufte-spring-thaw.theme.json")
+  cp ($dir | path join "dracula-tufte-april-rain.theme.json") ($jstage | path join "dracula-tufte-april-rain.theme.json")
+  cp ($dir | path join "dracula-tufte-dogwood.theme.json") ($jstage | path join "dracula-tufte-dogwood.theme.json")
   cp ($dir | path join "dracula-tufte-halloween.theme.json") ($jstage | path join "dracula-tufte-halloween.theme.json")
+  cp ($dir | path join "dracula-tufte-spring-thaw.icls") ($jstage | path join "dracula-tufte-spring-thaw.xml")
+  cp ($dir | path join "dracula-tufte-april-rain.icls") ($jstage | path join "dracula-tufte-april-rain.xml")
+  cp ($dir | path join "dracula-tufte-dogwood.icls") ($jstage | path join "dracula-tufte-dogwood.xml")
   cp ($dir | path join "dracula-tufte-halloween.icls") ($jstage | path join "dracula-tufte-halloween.xml")
   cp ($dir | path join "dracula-tufte-aurora.theme.json") ($jstage | path join "dracula-tufte-aurora.theme.json")
   cp ($dir | path join "dracula-tufte-aurora.icls") ($jstage | path join "dracula-tufte-aurora.xml")
@@ -650,7 +687,13 @@ def package [out: path, version: string] {
   cp ($dir | path join "dracula-tufte-oktoberfest.icls") ($jstage | path join "dracula-tufte-oktoberfest.xml")
   cp ($dir | path join "dracula-tufte-birthday.theme.json") ($jstage | path join "dracula-tufte-birthday.theme.json")
   cp ($dir | path join "dracula-tufte-birthday.icls") ($jstage | path join "dracula-tufte-birthday.xml")
+  cp ($dir | path join "dracula-tufte-spring-thaw-light.theme.json") ($jstage | path join "dracula-tufte-spring-thaw-light.theme.json")
+  cp ($dir | path join "dracula-tufte-april-rain-light.theme.json") ($jstage | path join "dracula-tufte-april-rain-light.theme.json")
+  cp ($dir | path join "dracula-tufte-dogwood-light.theme.json") ($jstage | path join "dracula-tufte-dogwood-light.theme.json")
   cp ($dir | path join "dracula-tufte-halloween-light.theme.json") ($jstage | path join "dracula-tufte-halloween-light.theme.json")
+  cp ($dir | path join "dracula-tufte-spring-thaw-light.icls") ($jstage | path join "dracula-tufte-spring-thaw-light.xml")
+  cp ($dir | path join "dracula-tufte-april-rain-light.icls") ($jstage | path join "dracula-tufte-april-rain-light.xml")
+  cp ($dir | path join "dracula-tufte-dogwood-light.icls") ($jstage | path join "dracula-tufte-dogwood-light.xml")
   cp ($dir | path join "dracula-tufte-halloween-light.icls") ($jstage | path join "dracula-tufte-halloween-light.xml")
   cp ($dir | path join "dracula-tufte-aurora-light.theme.json") ($jstage | path join "dracula-tufte-aurora-light.theme.json")
   cp ($dir | path join "dracula-tufte-aurora-light.icls") ($jstage | path join "dracula-tufte-aurora-light.xml")
@@ -682,10 +725,16 @@ def package [out: path, version: string] {
     "dracula-tufte-independence-day-light.theme.json" "dracula-tufte-independence-day-light.xml" "META-INF"
     "dracula-tufte-poland-light.theme.json" "dracula-tufte-poland-light.xml"
     "dracula-tufte-bois-jacques-light.theme.json" "dracula-tufte-bois-jacques-light.xml" "META-INF"
+    "dracula-tufte-spring-thaw.theme.json" "dracula-tufte-spring-thaw.xml"
+    "dracula-tufte-april-rain.theme.json" "dracula-tufte-april-rain.xml"
+    "dracula-tufte-dogwood.theme.json" "dracula-tufte-dogwood.xml"
     "dracula-tufte-halloween.theme.json" "dracula-tufte-halloween.xml"
     "dracula-tufte-aurora.theme.json" "dracula-tufte-aurora.xml"
     "dracula-tufte-oktoberfest.theme.json" "dracula-tufte-oktoberfest.xml"
     "dracula-tufte-birthday.theme.json" "dracula-tufte-birthday.xml"
+    "dracula-tufte-spring-thaw-light.theme.json" "dracula-tufte-spring-thaw-light.xml"
+    "dracula-tufte-april-rain-light.theme.json" "dracula-tufte-april-rain-light.xml"
+    "dracula-tufte-dogwood-light.theme.json" "dracula-tufte-dogwood-light.xml"
     "dracula-tufte-halloween-light.theme.json" "dracula-tufte-halloween-light.xml"
     "dracula-tufte-aurora-light.theme.json" "dracula-tufte-aurora-light.xml"
     "dracula-tufte-oktoberfest-light.theme.json" "dracula-tufte-oktoberfest-light.xml"
@@ -713,10 +762,16 @@ def package [out: path, version: string] {
     dracula-tufte-independence-day-light.theme.json dracula-tufte-independence-day-light.xml
     dracula-tufte-poland-light.theme.json dracula-tufte-poland-light.xml
     dracula-tufte-bois-jacques-light.theme.json dracula-tufte-bois-jacques-light.xml
+    dracula-tufte-spring-thaw.theme.json dracula-tufte-spring-thaw.xml
+    dracula-tufte-april-rain.theme.json dracula-tufte-april-rain.xml
+    dracula-tufte-dogwood.theme.json dracula-tufte-dogwood.xml
     dracula-tufte-halloween.theme.json dracula-tufte-halloween.xml
     dracula-tufte-aurora.theme.json dracula-tufte-aurora.xml
     dracula-tufte-oktoberfest.theme.json dracula-tufte-oktoberfest.xml
     dracula-tufte-birthday.theme.json dracula-tufte-birthday.xml
+    dracula-tufte-spring-thaw-light.theme.json dracula-tufte-spring-thaw-light.xml
+    dracula-tufte-april-rain-light.theme.json dracula-tufte-april-rain-light.xml
+    dracula-tufte-dogwood-light.theme.json dracula-tufte-dogwood-light.xml
     dracula-tufte-halloween-light.theme.json dracula-tufte-halloween-light.xml
     dracula-tufte-aurora-light.theme.json dracula-tufte-aurora-light.xml
     dracula-tufte-oktoberfest-light.theme.json dracula-tufte-oktoberfest-light.xml
@@ -823,6 +878,9 @@ def package-vscode [out: path, version: string] {
   cp ($dir | path join "themes" "dracula-tufte-independence-day-color-theme.json") ($extension | path join "themes" "dracula-tufte-independence-day-color-theme.json")
   cp ($dir | path join "themes" "dracula-tufte-poland-color-theme.json") ($extension | path join "themes" "dracula-tufte-poland-color-theme.json")
   cp ($dir | path join "themes" "dracula-tufte-bois-jacques-color-theme.json") ($extension | path join "themes" "dracula-tufte-bois-jacques-color-theme.json")
+  cp ($dir | path join "themes" "dracula-tufte-spring-thaw-color-theme.json") ($extension | path join "themes" "dracula-tufte-spring-thaw-color-theme.json")
+  cp ($dir | path join "themes" "dracula-tufte-april-rain-color-theme.json") ($extension | path join "themes" "dracula-tufte-april-rain-color-theme.json")
+  cp ($dir | path join "themes" "dracula-tufte-dogwood-color-theme.json") ($extension | path join "themes" "dracula-tufte-dogwood-color-theme.json")
   cp ($dir | path join "themes" "dracula-tufte-halloween-color-theme.json") ($extension | path join "themes" "dracula-tufte-halloween-color-theme.json")
   cp ($dir | path join "themes" "dracula-tufte-aurora-color-theme.json") ($extension | path join "themes" "dracula-tufte-aurora-color-theme.json")
   cp ($dir | path join "themes" "dracula-tufte-oktoberfest-color-theme.json") ($extension | path join "themes" "dracula-tufte-oktoberfest-color-theme.json")
@@ -833,6 +891,9 @@ def package-vscode [out: path, version: string] {
   for f in [
     "extension/themes/dracula-tufte-color-theme.json" "extension/themes/dracula-tufte-light-color-theme.json"
     "extension/themes/dracula-tufte-christmas-color-theme.json" "extension/themes/dracula-tufte-thanksgiving-color-theme.json" "extension/themes/dracula-tufte-chartreuse-color-theme.json" "extension/themes/dracula-tufte-st-patrick-color-theme.json" "extension/themes/dracula-tufte-poland-color-theme.json" "extension/themes/dracula-tufte-bois-jacques-color-theme.json" "extension/themes/dracula-tufte-independence-day-color-theme.json" "extension/themes"
+    "extension/themes/dracula-tufte-spring-thaw-color-theme.json"
+    "extension/themes/dracula-tufte-april-rain-color-theme.json"
+    "extension/themes/dracula-tufte-dogwood-color-theme.json"
     "extension/themes/dracula-tufte-halloween-color-theme.json"
     "extension/themes/dracula-tufte-aurora-color-theme.json"
     "extension/themes/dracula-tufte-oktoberfest-color-theme.json"
@@ -849,6 +910,9 @@ def package-vscode [out: path, version: string] {
     "extension/" "extension/package.json" "extension/LICENSE.txt" "extension/readme.md"
     "extension/themes/" "extension/themes/dracula-tufte-color-theme.json" "extension/themes/dracula-tufte-light-color-theme.json"
     "extension/themes/dracula-tufte-christmas-color-theme.json" "extension/themes/dracula-tufte-thanksgiving-color-theme.json" "extension/themes/dracula-tufte-chartreuse-color-theme.json" "extension/themes/dracula-tufte-st-patrick-color-theme.json" "extension/themes/dracula-tufte-independence-day-color-theme.json" "extension/themes/dracula-tufte-poland-color-theme.json" "extension/themes/dracula-tufte-bois-jacques-color-theme.json"
+    "extension/themes/dracula-tufte-spring-thaw-color-theme.json"
+    "extension/themes/dracula-tufte-april-rain-color-theme.json"
+    "extension/themes/dracula-tufte-dogwood-color-theme.json"
     "extension/themes/dracula-tufte-halloween-color-theme.json"
     "extension/themes/dracula-tufte-aurora-color-theme.json"
     "extension/themes/dracula-tufte-oktoberfest-color-theme.json"

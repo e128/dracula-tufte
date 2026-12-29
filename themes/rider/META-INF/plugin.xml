@@ -1,7 +1,7 @@
 <idea-plugin>
   <id>com.e128.dracula-tufte</id>
   <name>Dracula-Tufte (muted)</name>
-  <version>1.81.0</version>
+  <version>1.82.0</version>
   <vendor>e128</vendor>
 
   <description><![CDATA[
@@ -33,10 +33,16 @@
     <themeProvider id="com.e128.dracula-tufte-independence-day-light" path="/dracula-tufte-independence-day-light.theme.json" />
     <themeProvider id="com.e128.dracula-tufte-poland-light" path="/dracula-tufte-poland-light.theme.json" />
     <themeProvider id="com.e128.dracula-tufte-bois-jacques-light" path="/dracula-tufte-bois-jacques-light.theme.json" />
+    <themeProvider id="com.e128.dracula-tufte-spring-thaw" path="/dracula-tufte-spring-thaw.theme.json" />
+    <themeProvider id="com.e128.dracula-tufte-april-rain" path="/dracula-tufte-april-rain.theme.json" />
+    <themeProvider id="com.e128.dracula-tufte-dogwood" path="/dracula-tufte-dogwood.theme.json" />
     <themeProvider id="com.e128.dracula-tufte-halloween" path="/dracula-tufte-halloween.theme.json" />
     <themeProvider id="com.e128.dracula-tufte-aurora" path="/dracula-tufte-aurora.theme.json" />
     <themeProvider id="com.e128.dracula-tufte-oktoberfest" path="/dracula-tufte-oktoberfest.theme.json" />
     <themeProvider id="com.e128.dracula-tufte-birthday" path="/dracula-tufte-birthday.theme.json" />
+    <themeProvider id="com.e128.dracula-tufte-spring-thaw-light" path="/dracula-tufte-spring-thaw-light.theme.json" />
+    <themeProvider id="com.e128.dracula-tufte-april-rain-light" path="/dracula-tufte-april-rain-light.theme.json" />
+    <themeProvider id="com.e128.dracula-tufte-dogwood-light" path="/dracula-tufte-dogwood-light.theme.json" />
     <themeProvider id="com.e128.dracula-tufte-halloween-light" path="/dracula-tufte-halloween-light.theme.json" />
     <themeProvider id="com.e128.dracula-tufte-aurora-light" path="/dracula-tufte-aurora-light.theme.json" />
     <themeProvider id="com.e128.dracula-tufte-oktoberfest-light" path="/dracula-tufte-oktoberfest-light.theme.json" />

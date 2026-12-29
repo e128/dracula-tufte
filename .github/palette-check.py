@@ -267,6 +267,27 @@ SEASONS = {
         "p3": True,
         "light_accents": True,
     },
+    "spring-thaw": {
+        "tokens": SEASON_TOKENS,
+        "dark_floor": 4.2,
+        "light_floor": 4.5,
+        "p3": True,
+        "light_accents": True,
+    },
+    "april-rain": {
+        "tokens": SEASON_TOKENS,
+        "dark_floor": 4.2,
+        "light_floor": 4.5,
+        "p3": True,
+        "light_accents": True,
+    },
+    "dogwood": {
+        "tokens": SEASON_TOKENS,
+        "dark_floor": 4.2,
+        "light_floor": 4.5,
+        "p3": True,
+        "light_accents": True,
+    },
 }
 season_blocks = {}
 season_overrides = {}

@@ -4,9 +4,10 @@
 Consumers opt in by pasting a classic inline script before the stylesheet. It sets
 `data-season` on `<html>` from the visitor's local calendar, with one row per season:
 Bois Jacques from December 29 through January 13, Aurora from January 14 through February 28,
-St Patrick from March 1 through March 17, Chartreuse from May 1 through May 16, Independence Day
-from June 28 through July 4, Birthday from August 25 through 27, Oktoberfest from September 20
-through October 5, Halloween from October 24 through 31, Thanksgiving from November 1 through the
+St Patrick from March 1 through March 17, Spring Thaw from March 18 through 31, April Rain from
+April 1 through 15, Dogwood from April 16 through 30, Chartreuse from May 1 through May 16,
+Independence Day from June 28 through July 4, Birthday from August 25 through 27, Oktoberfest from
+September 20 through October 5, Halloween from October 24 through 31, Thanksgiving from November 1 through the
 fourth Thursday of November, and Christmas from the fourth Friday of November through December 28,
 all inclusive, at page load. Bois Jacques crosses the year boundary as two rows
 of one season, December 29 through 31 and January 1 through 13.
@@ -76,7 +77,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 DARK = ["samples/dark.html", "samples/dark-conn-map.html",
         "samples/dark-timeline.html", "samples/dark-charts.html"]
 MAIN = "samples/dark.html"
-SEASONS = ["aurora", "birthday", "bois-jacques", "chartreuse", "christmas", "halloween", "independence-day", "oktoberfest", "poland", "st-patrick", "thanksgiving"]
+SEASONS = ["april-rain", "aurora", "birthday", "bois-jacques", "chartreuse", "christmas", "dogwood", "halloween", "independence-day", "oktoberfest", "poland", "spring-thaw", "st-patrick", "thanksgiving"]
 PREVIEWS = {(season, mode): f"samples/{season}-{mode}.html"
             for season in SEASONS for mode in ("dark", "light")}
 PLAIN_LIGHT = "samples/light.html"
@@ -96,10 +97,23 @@ CASES = [
     ("Mar 1 noon", 2026, 3, 1, 12, 0, 0, "st-patrick"),
     ("Mar 8", 2026, 3, 8, 12, 0, 0, "st-patrick"),
     ("Mar 17 end of day", 2026, 3, 17, 23, 59, 59, "st-patrick"),
-    ("Mar 18 start of day", 2026, 3, 18, 0, 0, 0, None),
+    ("Mar 18 start of day", 2026, 3, 18, 0, 0, 0, "spring-thaw"),
+    ("Mar 25", 2026, 3, 25, 12, 0, 0, "spring-thaw"),
+    ("Mar 31 end of day", 2026, 3, 31, 23, 59, 59, "spring-thaw"),
+    ("Apr 1 start of day", 2026, 4, 1, 0, 0, 0, "april-rain"),
+    ("Apr 8", 2026, 4, 8, 12, 0, 0, "april-rain"),
+    ("Apr 15 end of day", 2026, 4, 15, 23, 59, 59, "april-rain"),
+    ("Apr 16 start of day", 2026, 4, 16, 0, 0, 0, "dogwood"),
+    ("Apr 23", 2026, 4, 23, 12, 0, 0, "dogwood"),
+    ("Apr 30 end of day", 2026, 4, 30, 23, 59, 59, "dogwood"),
     ("2024 Mar 1", 2024, 3, 1, 12, 0, 0, "st-patrick"),
+    ("2024 Mar 18", 2024, 3, 18, 12, 0, 0, "spring-thaw"),
+    ("2024 Apr 1", 2024, 4, 1, 12, 0, 0, "april-rain"),
+    ("2024 Apr 16", 2024, 4, 16, 12, 0, 0, "dogwood"),
     ("2027 Mar 17 end of day", 2027, 3, 17, 23, 59, 59, "st-patrick"),
-    ("Apr 30 end of day", 2026, 4, 30, 23, 59, 59, None),
+    ("2027 Mar 31 end of day", 2027, 3, 31, 23, 59, 59, "spring-thaw"),
+    ("2027 Apr 15 end of day", 2027, 4, 15, 23, 59, 59, "april-rain"),
+    ("2027 Apr 30 end of day", 2027, 4, 30, 23, 59, 59, "dogwood"),
     ("May 2, before the override", 2026, 5, 2, 23, 59, 59, "chartreuse"),
     ("May 3, Poland Constitution Day", 2026, 5, 3, 0, 0, 0, "poland"),
     ("May 3 noon, carving Chartreuse", 2026, 5, 3, 12, 0, 0, "poland"),
@@ -373,6 +387,9 @@ def main():
     # ordering, in the real fixture
     page = read(MAIN)
     for tag, when, want in (("st-patrick", (2026, 3, 8), "st-patrick"),
+                            ("spring-thaw", (2026, 3, 25), "spring-thaw"),
+                            ("april-rain", (2026, 4, 8), "april-rain"),
+                            ("dogwood", (2026, 4, 23), "dogwood"),
                             ("chartreuse", (2026, 5, 8), "chartreuse"),
                             ("independence-day", (2026, 7, 1), "independence-day"),
                             ("thanksgiving", (2026, 11, 15), "thanksgiving"),
@@ -382,7 +399,7 @@ def main():
                             ("birthday", (2026, 8, 26), "birthday"),
                             ("oktoberfest", (2026, 9, 25), "oktoberfest"),
                             ("halloween", (2026, 10, 28), "halloween"),
-                            ("out-of-window", (2027, 3, 20), None)):
+                            ("out-of-window", (2027, 5, 20), None)):
         mock = f"  <script>{MOCK % (when[0], when[1] - 1, when[2], 12, 0, 0)}</script>\n"
         timed = page.replace("<head>", "<head>\n" + mock, 1)
         timed = re.sub(r'<script type="module">.*?</script>', "", timed, flags=re.S)
