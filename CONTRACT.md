@@ -612,6 +612,7 @@ with `git tag`, so a skipped row fails the build. Add the row in the release com
 
 | since | your generator must now |
 | --- | --- |
+| v1.82.1 | nothing is required. **The license returns to MIT and the MITNC-1.0 terms adopted in v1.80.0 are withdrawn.** |
 | v1.82.0 | To enable the three spring windows, regenerate the inline stylesheet and Mermaid script, and copy the head snippet in § 1 again. Spring Thaw runs March 18 through 31, April Rain runs April 1 through 15, and Dogwood runs April 16 through 30. Pages that keep the old snippet keep their existing calendar. Editor and terminal themes remain manual selections. |
 | v1.81.0 | nothing is required. **The dark Christmas surface is now Phthalo green (`#123524`), with its cursor and dark rule token adjusted to match.** Regenerate pages whose inline stylesheet predates this payload to pick up the new seasonal palette. |
 | v1.80.0 | nothing is required. **The MITNC-1.0 license adopted in this release was withdrawn. The template is MIT again, as it was before and since.** |
@@ -621,7 +622,6 @@ with `git tag`, so a skipped row fails the build. Add the row in the release com
 | v1.77.0 | Regenerate pages that inline `mermaid.js` to update Mermaid from 12.3.0 to 12.4.0. No markup change is required. |
 | v1.76.0 | nothing is required. **A Passenger theme target ships, with the base theme and one theme per season, each carrying its dark and light palettes in one file.** The new `themes/passenger/` folder is a Passenger theme source: add it in Settings, Appearance, Theme sources, then choose a theme. Every seasonal theme is selected by hand and never follows the calendar. None of it is part of the payload. |
 | v1.75.0 | repaste the head snippet to gain four seasonal windows. **Aurora, Birthday, Oktoberfest and Halloween ship behind `data-season`.** Aurora runs January 14 through February 28, Birthday from August 25 through 27, Oktoberfest from September 20 through October 5, and Halloween from October 24 through 31. A page that keeps the older snippet keeps its existing calendar until it copies the block in § 1 again. The palettes apply on screen only, and a reader who asks for more contrast, and any printed page, keeps the existing palette. Every template-bearing theme target gains a variant per season, and Rider gains a dark and a light one, selected by hand. None of them is part of the payload. |
-| v1.74.0 | nothing breaks. **The heading permalink is always visible and uses a chain-link icon instead of a pilcrow.** Emit `a.headerlink` with the inline SVG shown in the component fixture (in `samples/dark.html`, search `class="headerlink"`): `aria-hidden="true"` and `focusable="false"` on the icon, `aria-label` on the anchor, and `stroke="currentColor"`. A page that keeps the old pilcrow still renders it, because the stylesheet no longer hides the link. Heading label colors are unchanged. Regenerate pages whose inline stylesheet predates this payload. |
 
 
 ## 4. Regenerate on a byte compare, not a version string
