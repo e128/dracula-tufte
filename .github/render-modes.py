@@ -35,18 +35,10 @@ for no gain: check 1 already fails on a deleted or misspelled query, and check 6
 already fails on a weakened value. What the contrast render adds is that the mode
 paints without error, and an image a person can look at.
 
-The season modes (`season`, `season-light`, `season-thanksgiving`,
-`season-thanksgiving-light`, `season-chartreuse`, `season-chartreuse-light`,
-`season-st-patrick`, `season-st-patrick-light`, `season-independence-day`,
-`season-independence-day-light`, `season-poland`, `season-poland-light`,
-`season-bois-jacques`, `season-bois-jacques-light`, `season-halloween`,
-`season-halloween-light`, `season-aurora`, `season-aurora-light`,
-`season-oktoberfest`, `season-oktoberfest-light`, `season-birthday`,
-`season-birthday-light`) add their
-`data-season` value to the scratch copy's `<html>`
-by hand, because the head snippet that sets it in a real page is a script and every
-script is stripped. A season light mode also switches on the plain light block, the way a
-reader on a light system sees both blocks match.
+The season modes in `MODES` set `data-season` on the scratch copy's `<html>`.
+The regular head snippet cannot set it here because the render strips scripts.
+A light season also switches on the plain light block, so both blocks match as
+on a light system.
 
 The PNGs are written for a human to look at. CI uploads them as artifacts.
 
@@ -120,6 +112,12 @@ MODES = {
     "season-oktoberfest-light": ((LIGHT, SEASON, SEASON_LIGHT), "oktoberfest", "#fbe9c6"),
     "season-birthday": ((SEASON,), "birthday", "#29050e"),
     "season-birthday-light": ((LIGHT, SEASON, SEASON_LIGHT), "birthday", "#d7eaff"),
+    "season-spring-thaw": ((SEASON,), "spring-thaw", "#2c241d"),
+    "season-spring-thaw-light": ((LIGHT, SEASON, SEASON_LIGHT), "spring-thaw", "#e5daca"),
+    "season-april-rain": ((SEASON,), "april-rain", "#1b2449"),
+    "season-april-rain-light": ((LIGHT, SEASON, SEASON_LIGHT), "april-rain", "#d0dcf6"),
+    "season-dogwood": ((SEASON,), "dogwood", "#31341b"),
+    "season-dogwood-light": ((LIGHT, SEASON, SEASON_LIGHT), "dogwood", "#eef0d8"),
 }
 
 # Chrome renders the oklch() surface through its own conversion, which lands a

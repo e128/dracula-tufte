@@ -523,6 +523,12 @@ SEASON_MODES = {
     "season-oktoberfest-light": ("light-oktoberfest", "initOktoberfestLight"),
     "season-birthday": ("birthday", "initBirthday"),
     "season-birthday-light": ("light-birthday", "initBirthdayLight"),
+    "season-spring-thaw": ("spring-thaw", "initSpringThaw"),
+    "season-spring-thaw-light": ("light-spring-thaw", "initSpringThawLight"),
+    "season-april-rain": ("april-rain", "initAprilRain"),
+    "season-april-rain-light": ("light-april-rain", "initAprilRainLight"),
+    "season-dogwood": ("dogwood", "initDogwood"),
+    "season-dogwood-light": ("light-dogwood", "initDogwoodLight"),
 }
 
 

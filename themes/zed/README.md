@@ -1,13 +1,8 @@
 # Dracula-Tufte (muted): Zed theme
 
-One file, schema `v0.2.0`: 148 style keys, 43 syntax slots, 7 player colours, thirteen
-themes. Zed's `themes` array already holds more than one theme per file, so dark, light,
-Christmas, Thanksgiving, Chartreuse, St Patrick, Independence Day, Poland, Bois Jacques,
-Aurora, Birthday, Oktoberfest and Halloween are thirteen entries in the
-same array
-(`"appearance": "dark"` or
-`"light"`) rather than separate files: no other target in `themes/` gets this for free.
-The eleven seasonal themes use the season's dark block and are selected by hand.
+The theme file uses schema `v0.2.0`. Zed's `themes` array holds dark, light, and
+seasonal themes in one file. The seasonal themes use the season's dark block and are
+selected by hand.
 
 ## Generated, do not hand-edit
 
@@ -30,7 +25,9 @@ Zed picks it up without a restart. `cmd-k cmd-t`, then **Dracula-Tufte (muted)**
 **Dracula-Tufte (muted) Chartreuse**, **Dracula-Tufte (muted) St Patrick**,
 **Dracula-Tufte (muted) Independence Day**, **Dracula-Tufte (muted) Poland**,
 **Dracula-Tufte (muted) Bois Jacques**, **Dracula-Tufte (muted) Aurora**,
-**Dracula-Tufte (muted) Birthday**, **Dracula-Tufte (muted) Oktoberfest** or **Dracula-Tufte (muted) Halloween**;
+**Dracula-Tufte (muted) Birthday**, **Dracula-Tufte (muted) Oktoberfest**,
+**Dracula-Tufte (muted) Halloween**, **Dracula-Tufte (muted) Spring Thaw**,
+**Dracula-Tufte (muted) April Rain**, or **Dracula-Tufte (muted) Dogwood**.
 **Theme: Auto** follows the system appearance and
 picks between dark and light on its own, since both live in the one installed file.
 

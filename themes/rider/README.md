@@ -1,6 +1,6 @@
 # Dracula-Tufte (muted): JetBrains Rider theme
 
-Twenty-eight artefacts, one palette, fourteen appearances:
+The generated files pair editor colour schemes with IDE themes. Examples include:
 
 - `dracula-tufte.icls` / `dracula-tufte-light.icls` / `dracula-tufte-xmas.icls` /
   `dracula-tufte-xmas-light.icls` / `dracula-tufte-thanksgiving.icls` /
@@ -27,9 +27,8 @@ dark from the base palette, light from its `prefers-color-scheme: light` overrid
 season from its dark or light `:root[data-season="<season>"]` block. The ANSI slots match
 `themes/ghostty/dracula-tufte` one-for-one, so the Rider console and the terminal agree.
 
-**IntelliJ Platform themes are one appearance per `theme.json`**, so this ships as fourteen
-complete themes rather than one theme that follows the system setting: `plugin.xml`
-registers each as its own `themeProvider` entry, and each names its own `editorScheme`.
+IntelliJ Platform themes use one appearance per `theme.json`. The `plugin.xml` file
+registers each theme as a `themeProvider` entry, and each names its own `editorScheme`.
 Pick whichever one you want from Settings → Appearance → Theme; Rider does not switch
 between them on its own, and no seasonal theme follows the calendar. Every season has a
 dark and a light theme, both projected from that season's palette. The light `.icls`
@@ -51,9 +50,8 @@ You do not need an Islands parent or a descriptor change to include that build.
 
 ## These files are generated
 
-`scripts/create-themes.nu` writes all twenty-nine (fourteen `.icls`, fourteen `theme.json`,
-one `plugin.xml`), plus the installable plugin, from the `.in` template beside each one.
-Edit the template, never the output.
+`scripts/create-themes.nu` writes the `.icls`, `theme.json`, and `plugin.xml` files
+from their `.in` templates, then packages the plugin. Edit the template, not the output.
 
 ```sh
 nu scripts/create-themes.nu           # write the themes, then package the plugin
@@ -111,7 +109,7 @@ The file keeps its `.icls` name on disk because that is what Import Scheme…
 expects.
 
 **Colour scheme only**, no packaging step: Settings → Editor → Color Scheme →
-gear → Import Scheme… → pick any of the twelve `.icls` files, for example
+gear → Import Scheme… → pick an `.icls` file, for example
 `dracula-tufte.icls`, `dracula-tufte-light.icls`, `dracula-tufte-xmas.icls` or
 `dracula-tufte-xmas-light.icls`.
 Unnecessary once the plugin is installed, since each theme carries its own scheme

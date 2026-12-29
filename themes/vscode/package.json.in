@@ -59,6 +59,21 @@
         "path": "./themes/dracula-tufte-bois-jacques-color-theme.json"
       },
       {
+        "label": "Dracula-Tufte (muted) Spring Thaw",
+        "uiTheme": "vs-dark",
+        "path": "./themes/dracula-tufte-spring-thaw-color-theme.json"
+      },
+      {
+        "label": "Dracula-Tufte (muted) April Rain",
+        "uiTheme": "vs-dark",
+        "path": "./themes/dracula-tufte-april-rain-color-theme.json"
+      },
+      {
+        "label": "Dracula-Tufte (muted) Dogwood",
+        "uiTheme": "vs-dark",
+        "path": "./themes/dracula-tufte-dogwood-color-theme.json"
+      },
+      {
         "label": "Dracula-Tufte (muted) Halloween",
         "uiTheme": "vs-dark",
         "path": "./themes/dracula-tufte-halloween-color-theme.json"

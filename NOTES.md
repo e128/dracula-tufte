@@ -730,9 +730,9 @@ defect here, and a flat Lc threshold misapplies APCA, whose threshold falls with
 
 ### What is gated, and what is open
 
-`.github/palette-check.py` runs fourteen checks: (1) hex projections in all twenty-four Mermaid palettes; (2) the
+`.github/palette-check.py` runs fourteen checks: (1) hex projections for every Mermaid palette; (2) the
 `classdef` fills in both sets plus their painted letter; (3) `/* was */` provenance comments; (4)
-stray hex in `mermaid.js`; (5) the contrast floor in all twenty-six modes against three grounds, plus rules
+stray hex in `mermaid.js`; (5) the contrast floor in every mode against three grounds, plus rules
 and the data ramp; (6) `--mermaid-scheme` both directions, no `prefers-color-scheme` in `mermaid.js`,
 and the `(max-width: 600px)` breakpoint pinned in both files; (7) sRGB gamut for every parsed token
 in every mode; (8) the vividness bands; (9) the inverted accent-as-ground pairs; (10) the two
@@ -1251,7 +1251,7 @@ members) keeps one file: the dark theme object renders unchanged and the light o
 the same template, prefixes every placeholder with `light:`. Do not invent a third shape for a
 future target before checking which of these two its schema actually is.
 
-**Rider ships twenty-four complete themes, not one that follows the system or the calendar**:
+**Rider ships a complete theme for each appearance, selected by hand**:
 IntelliJ Platform themes are one appearance per `theme.json`, so `plugin.xml` registers a
 `themeProvider` for each, and every light `.icls` inherits IntelliJ's built-in `Default` scheme
 (`parent_scheme="Default"`) where the dark ones inherit `Darcula`. Every light `theme.json`'s four
@@ -1283,7 +1283,7 @@ the selected theme by date would override the reader's own choice. So `dracula-t
 `scripts/create-themes.nu` renders each with its season name as `scheme`, which is the same
 `--dump` key `.github/palette-check.py` derives for Mermaid's `init<Season>` set.
 
-**Rider ships a light variant of every season as well**, so all twenty-four appearances are available
+**Rider ships a light variant of every season as well**, so both appearances are available
 in one plugin: the dark seasonal theme from the season's dark block, and a `-light` theme beside
 it from `light-<season>`, which is the palette `.github/palette-check.py` already derives. The
 light variant is a separate template rendered with that prefix, the same second-file shape VS
@@ -2104,17 +2104,18 @@ rather than the Thanksgiving brown, and the light ground is a lavender rather th
 creams, so the two late-autumn windows do not share a surface. The data ramp is violet, pumpkin,
 moss and bone gold.
 
-**`--mermaid-scheme` takes twenty-four values** (`dark`, `light`, `st-patrick`, `light-st-patrick`,
-`chartreuse`, `light-chartreuse`, `independence-day`, `light-independence-day`, `poland`,
-`light-poland`, `bois-jacques`, `light-bois-jacques`, `christmas`, `light-christmas`,
-`thanksgiving`, `light-thanksgiving`, `aurora`, `light-aurora`, `birthday`, `light-birthday`,
-`oktoberfest`, `light-oktoberfest`, `halloween`, `light-halloween`), and
-`mermaid.js` carries twenty-four hex maps. There is no seasonal
-`classDef` set: the ban on a `classDef` hex line for a page that follows appearance covers a page
-that follows the date too.
+**The spring palettes use distinct grounds.** Spring Thaw pairs wet umber and oat paper with
+meltwater blue and copper. April Rain pairs storm navy and cloud blue with periwinkle and steel
+blue. Dogwood pairs olive charcoal and ivory with petal pink and muted violet. Keep the grounds
+far enough from the neighboring palettes for the render gate to detect a wrong selection. Do not
+reuse the Independence Day navy or the Christmas cream.
+
+**`--mermaid-scheme` takes `dark`, `light`, and a pair of names for each season.** Each value
+selects one hex map in `mermaid.js`. There is no seasonal `classDef` set: the ban on a `classDef`
+hex line for a page that follows appearance covers a page that follows the date too.
 
 **Three kinds of page carry a season.** The dark fixtures carry the snippet, so each turns seasonal
-inside a window. The four light previews never show one. The twenty-two season previews set the attribute
+inside a window. The four light previews never show one. The forced season previews set the attribute
 in markup and rewrite the season conditions to `@media screen`, so the date and the contrast setting
 stop mattering and print keeps its own palette. `.github/season-probe.py` runs the verbatim snippet
 against a mocked clock at every window edge in three time zones, and it must keep doing so: a bound

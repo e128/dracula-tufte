@@ -1,0 +1,63 @@
+{
+  "attributes" : {
+    "color" : "#64d77f"
+  },
+  "background" : {
+    "color" : "#2c241d"
+  },
+  "characters" : {
+    "color" : "#64d77f"
+  },
+  "commands" : {
+    "color" : "#8fcbe2"
+  },
+  "comments" : {
+    "color" : "#c1ab97"
+  },
+  "highlight" : {
+    "color" : "#ebb188",
+    "usesSystemSetting" : false
+  },
+  "insertionPoint" : {
+    "color" : "#e997b8",
+    "usesSystemSetting" : false
+  },
+  "invisibles" : {
+    "color" : "#6a5848"
+  },
+  "keywords" : {
+    "color" : "#e997b8"
+  },
+  "lineHighlight" : {
+    "color" : "#382e26"
+  },
+  "metadata" : {
+    "author" : "the maintainer",
+    "description" : "Dracula-Tufte (muted) theme for CotEditor.",
+    "distributionURL" : "https:\/\/github.com\/e128\/dracula-tufte",
+    "license" : "LicenseRef-MITNC-1.0"
+  },
+  "name" : "Dracula-Tufte (Dark)",
+  "numbers" : {
+    "color" : "#ebb188"
+  },
+  "selection" : {
+    "color" : "#8fcbe233",
+    "usesSystemSetting" : false
+  },
+  "strings" : {
+    "color" : "#64d77f"
+  },
+  "text" : {
+    "color" : "#fcf5ef"
+  },
+  "types" : {
+    "color" : "#b4bef3"
+  },
+  "values" : {
+    "color" : "#ebb188"
+  },
+  "variables" : {
+    "color" : "#dcc4ae"
+  }
+}

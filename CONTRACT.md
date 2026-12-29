@@ -53,8 +53,11 @@ light and can never follow a reader's system appearance. Each says so in a banne
 `samples/bois-jacques-light.html`, `samples/aurora-dark.html`,
 `samples/aurora-light.html`, `samples/birthday-dark.html`,
 `samples/birthday-light.html`, `samples/oktoberfest-dark.html`,
-`samples/oktoberfest-light.html`, `samples/halloween-dark.html` and
-`samples/halloween-light.html` are the same kind of page for the
+`samples/oktoberfest-light.html`, `samples/halloween-dark.html`,
+`samples/halloween-light.html`, `samples/spring-thaw-dark.html`,
+`samples/spring-thaw-light.html`, `samples/april-rain-dark.html`,
+`samples/april-rain-light.html`, `samples/dogwood-dark.html`, and
+`samples/dogwood-light.html` are the same kind of page for the
 [seasonal theme](#seasonal-theme-optional): each pair forces one season for any date and any system
 setting, so a copy taken from one of them is locked to that season. None is the payload.
 `samples/dark.html`, `samples/dark-conn-map.html`, `samples/dark-timeline.html` and
@@ -71,10 +74,11 @@ nothing after it.
 
 ### Seasonal Theme (Optional)
 
-`tufte-dracula.css` carries eleven seasonal palettes that stay off until `<html>` carries
-`data-season`. The attribute value names the season: `"st-patrick"`, `"chartreuse"`,
-`"independence-day"`, `"thanksgiving"`, `"christmas"`, `"poland"`, `"bois-jacques"`,
-`"aurora"`, `"birthday"`, `"oktoberfest"` or `"halloween"`. The
+`tufte-dracula.css` carries seasonal palettes that stay off until `<html>` carries
+`data-season`. The attribute value names the season: `"st-patrick"`, `"spring-thaw"`,
+`"april-rain"`, `"dogwood"`, `"chartreuse"`, `"independence-day"`, `"thanksgiving"`,
+`"christmas"`, `"poland"`, `"bois-jacques"`, `"aurora"`, `"birthday"`, `"oktoberfest"`, or
+`"halloween"`. The
 stylesheet never sets that attribute. **A page turns a theme on by date only
 after its generator adds the head snippet below.** Inlining a newer stylesheet into a page that has
 no snippet changes nothing, so no consumer gets a season until it adds the snippet.
@@ -98,6 +102,9 @@ Emit the snippet as a classic inline `<script>`, before the `<style>` block and 
         [0, 1, 0, 13, 'bois-jacques'],
         [0, 14, 1, 28, 'aurora'],
         [2, 1, 2, 17, 'st-patrick'],
+        [2, 18, 2, 31, 'spring-thaw'],
+        [3, 1, 3, 15, 'april-rain'],
+        [3, 16, 3, 30, 'dogwood'],
         [4, 1, 4, 16, 'chartreuse'],
         [5, 28, 6, 4, 'independence-day'],
         [7, 25, 7, 27, 'birthday'],
@@ -119,11 +126,12 @@ Emit the snippet as a classic inline `<script>`, before the `<style>` block and 
 ```
 
 - **Bois Jacques runs from December 29 through January 13, Aurora from January 14 through
-  February 28, St Patrick from March 1 through March 17, Chartreuse from May 1 through May 16,
-  Independence Day from June 28 through July 4, Birthday from August 25 through 27, Oktoberfest
-  from September 20 through October 5, Halloween from October 24 through 31, Thanksgiving from
-  November 1 through the fourth Thursday of November, and Christmas from the fourth Friday of
-  November through December 28, all inclusive.** Poland ships four single
+  February 28, St Patrick from March 1 through March 17, Spring Thaw from March 18 through 31,
+  April Rain from April 1 through 15, Dogwood from April 16 through 30, Chartreuse from May 1
+  through May 16, Independence Day from June 28 through July 4, Birthday from August 25 through
+  27, Oktoberfest from September 20 through October 5, Halloween from October 24 through 31,
+  Thanksgiving from November 1 through the fourth Thursday of November, and Christmas from the
+  fourth Friday of November through December 28, all inclusive.** Poland ships four single
   days: May 3, August 15, November 11 and December 6.
   May 3, November 11 and December 6 fall inside Chartreuse, Thanksgiving and Christmas, and
   Poland's rows come first so they win those days. August 15 falls outside every base range, so
@@ -134,13 +142,12 @@ Emit the snippet as a classic inline `<script>`, before the `<style>` block and 
   in the visitor's own year, so the Thanksgiving and Christmas windows track the calendar.
   That also covers the years where November 1 is a Friday and the fourth Friday falls before the
   fourth Thursday: rows are checked in order and the first match wins, so Thanksgiving keeps those
-  days and Christmas starts the day after its end. March 18 through April 30, May 17 through
-  June 27, July 5 through August 24, August 28 through September 19, and October 6 through
-  October 23 belong to no season. The
-  snippet reads the visitor's local calendar once, at page load. A page left open past midnight
+  days and Christmas starts the day after its end. May 17 through June 27, July 5 through
+  August 24, August 28 through September 19, and October 6 through October 23 belong to no season.
+  The snippet reads the visitor's local calendar once, at page load. A page left open past midnight
   keeps its theme until the next load. To change a window, edit that row in `ranges`. `getMonth()`
-  counts from zero, so `0` is January, `4` is May, `7` is August, `8` is September, `9` is
-  October, `10` is November and `11` is December, and
+  counts from zero, so `0` is January, `2` is March, `3` is April, `4` is May, `7` is August,
+  `8` is September, `9` is October, `10` is November, and `11` is December, and
   `getDay()` counts from Sunday, so `4` is Thursday and `5` is Friday. A date in no row leaves the
   attribute off.
 - **Keep the snippet classic and first.** `mermaid.js` reads `--mermaid-scheme` once, when its
@@ -151,10 +158,11 @@ Emit the snippet as a classic inline `<script>`, before the `<style>` block and 
 - **The theme yields to the reader.** It applies on the `screen` media type and only when the
   reader states no contrast preference, so high contrast and print keep their own palettes.
 - **Omit the snippet to opt out.** To force a season on every date, write
-  `data-season="st-patrick"`, `data-season="chartreuse"`, `data-season="independence-day"`,
+  `data-season="st-patrick"`, `data-season="spring-thaw"`, `data-season="april-rain"`,
+  `data-season="dogwood"`, `data-season="chartreuse"`, `data-season="independence-day"`,
   `data-season="thanksgiving"`, `data-season="christmas"`, `data-season="poland"`,
   `data-season="bois-jacques"`, `data-season="aurora"`, `data-season="birthday"`,
-  `data-season="oktoberfest"` or `data-season="halloween"` on `<html>` and omit the snippet, which
+  `data-season="oktoberfest"`, or `data-season="halloween"` on `<html>` and omit the snippet, which
   is how the season preview pages work. A page under a `script-src` policy needs a nonce or a hash
   for the snippet. A blocked snippet leaves the standard palette, with no error visible to the
   reader.
@@ -168,7 +176,7 @@ compares it with the one above, and runs it in a browser against a mocked clock.
 
 ### Adding a New Date-Range Palette
 
-A season beyond the eleven shipped follows the same shape, and the mode names are a convention the
+Another season follows the same shape, and the mode names are a convention the
 drift gate depends on: the attribute value is the season name, `--mermaid-scheme` takes `<season>` and
 `light-<season>`, and `.github/palette-check.py` keys its `SEASONS` row by the season name. The
 steps, in order:
@@ -604,6 +612,7 @@ with `git tag`, so a skipped row fails the build. Add the row in the release com
 
 | since | your generator must now |
 | --- | --- |
+| v1.82.0 | To enable the three spring windows, regenerate the inline stylesheet and Mermaid script, and copy the head snippet in § 1 again. Spring Thaw runs March 18 through 31, April Rain runs April 1 through 15, and Dogwood runs April 16 through 30. Pages that keep the old snippet keep their existing calendar. Editor and terminal themes remain manual selections. |
 | v1.81.0 | nothing is required. **The dark Christmas surface is now Phthalo green (`#123524`), with its cursor and dark rule token adjusted to match.** Regenerate pages whose inline stylesheet predates this payload to pick up the new seasonal palette. |
 | v1.80.0 | Include the notices required by [MITNC-1.0](LICENSE) when you distribute copies that inline substantial portions of the template. No markup change is required. Earlier releases retain their MIT license. |
 | v1.79.0 | Regenerate pages that inline `mermaid.js` to update Mermaid from 12.4.0 to 13.0.0. No markup change is required. Mermaid 13 now loads through the pinned `@mermaid-js/mermaid-max@13.0.0` bundle and lays unset layouts out with the built-in layered engine; an explicit `layout: elk` fence still resolves through its pre-registered ELK plugin. A reader needs a browser with ES2022 module and relative color support. |
@@ -613,7 +622,6 @@ with `git tag`, so a skipped row fails the build. Add the row in the release com
 | v1.76.0 | nothing is required. **A Passenger theme target ships, with the base theme and one theme per season, each carrying its dark and light palettes in one file.** The new `themes/passenger/` folder is a Passenger theme source: add it in Settings, Appearance, Theme sources, then choose a theme. Every seasonal theme is selected by hand and never follows the calendar. None of it is part of the payload. |
 | v1.75.0 | repaste the head snippet to gain four seasonal windows. **Aurora, Birthday, Oktoberfest and Halloween ship behind `data-season`.** Aurora runs January 14 through February 28, Birthday from August 25 through 27, Oktoberfest from September 20 through October 5, and Halloween from October 24 through 31. A page that keeps the older snippet keeps its existing calendar until it copies the block in § 1 again. The palettes apply on screen only, and a reader who asks for more contrast, and any printed page, keeps the existing palette. Every template-bearing theme target gains a variant per season, and Rider gains a dark and a light one, selected by hand. None of them is part of the payload. |
 | v1.74.0 | nothing breaks. **The heading permalink is always visible and uses a chain-link icon instead of a pilcrow.** Emit `a.headerlink` with the inline SVG shown in the component fixture (in `samples/dark.html`, search `class="headerlink"`): `aria-hidden="true"` and `focusable="false"` on the icon, `aria-label` on the anchor, and `stroke="currentColor"`. A page that keeps the old pilcrow still renders it, because the stylesheet no longer hides the link. Heading label colors are unchanged. Regenerate pages whose inline stylesheet predates this payload. |
-| v1.73.0 | repaste the head snippet to gain the Bois Jacques window. **A Bois Jacques palette ships behind `data-season="bois-jacques"`.** December 29 through January 13 select it, as two rows of one season because the window crosses the year boundary. Christmas still ends December 28, and January 14 through February 28 belong to no season. The palette applies on screen only, and a reader who asks for more contrast, and any printed page, keeps the existing palette. Every template-bearing theme target gains a Bois Jacques variant, and Rider gains a dark and a light one, selected by hand. None of them is part of the payload. |
 
 
 ## 4. Regenerate on a byte compare, not a version string

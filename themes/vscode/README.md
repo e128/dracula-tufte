@@ -1,7 +1,7 @@
 # Dracula-Tufte (muted): VS Code theme
 
-Fifteen files: `package.json` (the extension manifest), `extension.vsixmanifest`
-(the VSIX container manifest), and thirteen color themes under `themes/`: dark
+The source has `package.json` (the extension manifest), `extension.vsixmanifest`
+(the VSIX container manifest), and color themes under `themes/`: dark
 (`dracula-tufte-color-theme.json`), light (`dracula-tufte-light-color-theme.json`),
 Christmas (`dracula-tufte-christmas-color-theme.json`), Thanksgiving
 (`dracula-tufte-thanksgiving-color-theme.json`), Chartreuse
@@ -12,9 +12,12 @@ Christmas (`dracula-tufte-christmas-color-theme.json`), Thanksgiving
 (`dracula-tufte-bois-jacques-color-theme.json`), Aurora
 (`dracula-tufte-aurora-color-theme.json`), Birthday
 (`dracula-tufte-birthday-color-theme.json`), Oktoberfest
-(`dracula-tufte-oktoberfest-color-theme.json`) and Halloween
-(`dracula-tufte-halloween-color-theme.json`), each holding workbench colors plus
-TextMate scopes. `package.json`'s `contributes.themes` lists all thirteen, light with
+(`dracula-tufte-oktoberfest-color-theme.json`), Halloween
+(`dracula-tufte-halloween-color-theme.json`), Spring Thaw
+(`dracula-tufte-spring-thaw-color-theme.json`), April Rain
+(`dracula-tufte-april-rain-color-theme.json`), and Dogwood
+(`dracula-tufte-dogwood-color-theme.json`). Each theme holds workbench colors and
+TextMate scopes. `package.json`'s `contributes.themes` lists them, light with
 `uiTheme: vs` and the rest with `uiTheme: vs-dark`; VS Code's own "Auto Detect Color
 Scheme" setting is what switches between dark and light with the OS, same as any other
 extension shipping both appearances. A seasonal theme is selected by hand and does not
@@ -48,8 +51,9 @@ pick **Dracula-Tufte (muted)**, **Dracula-Tufte (muted) Light**,
 **Dracula-Tufte (muted) Chartreuse**, **Dracula-Tufte (muted) St Patrick**,
 **Dracula-Tufte (muted) Independence Day**, **Dracula-Tufte (muted) Poland**,
 **Dracula-Tufte (muted) Bois Jacques**, **Dracula-Tufte (muted) Aurora**,
-**Dracula-Tufte (muted) Birthday**, **Dracula-Tufte (muted) Oktoberfest** or
-**Dracula-Tufte (muted) Halloween**.
+**Dracula-Tufte (muted) Birthday**, **Dracula-Tufte (muted) Oktoberfest**,
+**Dracula-Tufte (muted) Halloween**, **Dracula-Tufte (muted) Spring Thaw**,
+**Dracula-Tufte (muted) April Rain**, or **Dracula-Tufte (muted) Dogwood**.
 
 There is still no marketplace listing, so this is the only install path aside
 from the unpacked folder below.
